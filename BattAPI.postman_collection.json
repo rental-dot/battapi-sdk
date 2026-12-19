@@ -1,0 +1,291 @@
+{
+  "info": {
+    "name": "BattAPI · Beispieldaten",
+    "description": "Für die öffentliche Sandbox. Nur fiktive Daten verwenden. Ein Ausführen der Anfragen legt im eigenen Testbereich Modelle, Pässe und einen Lieferantenlink an. Die öffentlichen Felder der Testpässe sind über den Link sichtbar. Keine Zahlungen oder EU-Einreichungen.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "origin",
+      "value": "https://battapi.eu"
+    },
+    {
+      "key": "serial",
+      "value": "PM-26001"
+    },
+    {
+      "key": "batch_key",
+      "value": "PM-A-001"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{BATTAPI_KEY}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01 · Muster prüfen",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/v1/validate",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"Demo 720\",\n  \"category\": \"LMT\",\n  \"gtin\": \"04012345678901\",\n  \"energy\": 0.72,\n  \"nominalVoltage\": 36,\n  \"capacityAh\": 20\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "02 · PDF auslesen (Datei auswählen)",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/v1/models/extract-pdf",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": null,
+              "description": "Eigenes Muster-PDF mit Textschicht"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 · Modell anlegen",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/v1/models",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": {\n    \"model\": \"Demo 720\",\n    \"category\": \"LMT\",\n    \"gtin\": \"04012345678901\",\n    \"energy\": 0.72,\n    \"nominalVoltage\": 36,\n    \"capacityAh\": 20\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  const result = pm.response.json();",
+              "  pm.collectionVariables.set(\"model_id\", result.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Testpass ausgeben",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/v1/passports/batch",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{batch_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model_id\": \"{{model_id}}\",\n  \"serials\": [\n    \"{{serial}}\"\n  ],\n  \"trial\": true,\n  \"confirm_public\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  const result = pm.response.json();",
+              "  pm.collectionVariables.set(\"uid\", result.preview[0].uid);",
+              "  pm.collectionVariables.set(\"batch_id\", result.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · QR-Code abrufen",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/v1/passports/{{uid}}/qr?format=svg",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "06 · Messwerte aktualisieren",
+      "request": {
+        "method": "PATCH",
+        "url": "{{origin}}/v1/passports/{{uid}}/dynamic",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": 1,\n  \"data\": {\n    \"cycles\": 12,\n    \"soh\": 99\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07 · Serie exportieren",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/v1/batches/{{batch_id}}/export.csv",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "08 · Lieferantenlink erstellen",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/v1/models/{{model_id}}/supplier-invite",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09 · Gerätebatterie anlegen",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/v1/models",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": {\n    \"category\": \"PORTABLE\",\n    \"model\": \"AA Demo\",\n    \"gtin\": \"04012345678918\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  const result = pm.response.json();",
+              "  pm.collectionVariables.set(\"light_id\", result.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 · QR-Light ausgeben",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/v1/qr-light",
+        "header": [
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{batch_key}}-light"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model_id\": \"{{light_id}}\",\n  \"trial\": true,\n  \"confirm_public\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

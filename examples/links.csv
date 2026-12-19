@@ -1,0 +1,2 @@
+environment,gtin,serial,battery_passport_url,battery_info_url
+TEST,04012345678901,MUSTER-001,https://example.org/demo/MUSTER-001,
