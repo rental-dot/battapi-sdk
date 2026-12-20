@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "BattAPI API",
-    "description": "Kostenlose Sandbox für fiktive Daten. Mit API-Schlüssel oder angemeldetem Arbeitsbereich testen. Bei Ausgabe confirm_public setzen. Nur Testpässe. Die EU-Einreichung, externe KI und Zahlungen sind deaktiviert.",
+    "description": "Free BattAPI sandbox for fictional data only. Start with POST /v1/validate and send X-BattAPI: 1. No purchase, external AI or EU registration. Access requirements are described per operation. For session-only operations, sign in through the workspace. Test links make sample fields public.",
     "version": "1.0.0"
   },
   "paths": {
@@ -22,7 +22,9 @@
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "open",
+        "description": "Read the sandbox field definitions. If you are signed in, the response may also contain workspace information. This action does not need an API key."
       }
     },
     "/v1/keys": {
@@ -40,13 +42,21 @@
                 "schema": {}
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           }
         },
         "security": [
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "session",
+        "description": "Read names, prefixes, permissions and expiry dates. This list never returns the complete keys. Sign in to your workspace. A bearer token alone cannot perform this action."
       },
       "post": {
         "tags": [
@@ -73,12 +83,25 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
@@ -88,7 +111,9 @@
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "session",
+        "description": "Choose the minimum permissions and lifetime you need. Save the returned value in your secret store when it is issued. Sign in to your workspace. A bearer token alone cannot perform this action."
       }
     },
     "/v1/keys/{key}": {
@@ -123,17 +148,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "session",
+        "description": "Use the ID from the key list. Revoking a key ends its access. Sign in to your workspace. A bearer token alone cannot perform this action."
       }
     },
     "/v1/stats": {
@@ -151,13 +191,21 @@
                 "schema": {}
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           }
         },
         "security": [
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "read",
+        "description": "Read the summary for the current workspace. Use a workspace session or a read or write key."
       }
     },
     "/v1/export.zip": {
@@ -169,19 +217,30 @@
         "operationId": "archive_v1_export_zip_get",
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Export a workspace",
             "content": {
-              "application/json": {
-                "schema": {}
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           }
         },
         "security": [
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "session",
+        "description": "Download the test data and related documents in a ZIP file. Keep the export private. Sign in to your workspace. A bearer token alone cannot perform this action."
       }
     },
     "/v1/example.pdf": {
@@ -193,14 +252,19 @@
         "operationId": "example_v1_example_pdf_get",
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Get a sample data sheet",
             "content": {
-              "application/json": {
-                "schema": {}
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "open",
+        "description": "Download a fictional data sheet to try file validation. This action does not need an API key."
       }
     },
     "/v1/example.csv": {
@@ -224,10 +288,12 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Get a CSV template",
             "content": {
-              "application/json": {
-                "schema": {}
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
               }
             }
           },
@@ -236,12 +302,21 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "open",
+        "description": "Download a sample model by default. Use serials=true to get the serial number template. This action does not need an API key."
       }
     },
     "/v1/validate": {
@@ -258,6 +333,14 @@
                 "additionalProperties": true,
                 "type": "object",
                 "title": "Data"
+              },
+              "example": {
+                "model": "Velora 720",
+                "category": "LMT",
+                "energy": 0.72,
+                "nominalVoltage": 36,
+                "capacityAh": 20,
+                "manufacturer": "Nordlicht Energiesysteme (Demo)"
               }
             }
           },
@@ -265,10 +348,22 @@
         },
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Model validation report. Review errors and check.missing even on HTTP 200.",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxCheck"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin or request header rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxError"
+                }
               }
             }
           },
@@ -277,12 +372,36 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "open",
+        "description": "Send one model as a JSON object. check.missing lists gaps, while errors flags invalid values. This check does not save the model. This action does not need an API key.",
+        "parameters": [
+          {
+            "name": "X-BattAPI",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            },
+            "example": "1",
+            "description": "Send 1 on direct requests without a same-origin browser Origin. Never put an API key in this header."
+          }
+        ]
       }
     },
     "/v1/validate/eu": {
@@ -311,17 +430,51 @@
               }
             }
           },
+          "403": {
+            "description": "Origin or request header rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxError"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "open",
+        "description": "Check data against the included schemas for a category and optional views. The default is pub. No submission takes place. This action does not need an API key.",
+        "parameters": [
+          {
+            "name": "X-BattAPI",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            },
+            "example": "1",
+            "description": "Send 1 on direct requests without a same-origin browser Origin. Never put an API key in this header."
+          }
+        ]
       }
     },
     "/v1/validate/file": {
@@ -340,7 +493,22 @@
               "type": "boolean",
               "default": false,
               "title": "Ai"
-            }
+            },
+            "deprecated": true,
+            "description": "Ignored by the public sandbox. No external AI service is called."
+          },
+          {
+            "name": "X-BattAPI",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            },
+            "example": "1",
+            "description": "Send 1 on direct requests without a same-origin browser Origin. Never put an API key in this header."
           }
         ],
         "requestBody": {
@@ -362,17 +530,36 @@
               }
             }
           },
+          "403": {
+            "description": "Origin or request header rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxError"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "open",
+        "description": "Pass a fictional PDF, CSV, XLSX or JSON document as the file field. The response includes extracted data and a report for each model. This action does not need an API key."
       }
     },
     "/v1/import/serials": {
@@ -401,12 +588,25 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
@@ -416,7 +616,9 @@
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "write",
+        "description": "Parse a list of fictional serial numbers. Use text fields to preserve leading zeroes. Use a workspace session or a write key."
       }
     },
     "/v1/models/extract-pdf": {
@@ -440,7 +642,9 @@
               "type": "boolean",
               "default": false,
               "title": "Ai"
-            }
+            },
+            "deprecated": true,
+            "description": "Ignored by the public sandbox. No external AI service is called."
           }
         ],
         "requestBody": {
@@ -462,17 +666,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "write",
+        "description": "Upload a sample PDF with a text layer as file. Compare the extracted values with the source before saving them. Use a workspace session or a write key."
       }
     },
     "/v1/documents": {
@@ -501,12 +720,25 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
@@ -516,7 +748,9 @@
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "write",
+        "description": "Supply a fictional PDF as file and the matching field name as field. Check visibility before issuing a test link. Use a workspace session or a write key."
       }
     },
     "/v1/models": {
@@ -534,13 +768,21 @@
                 "schema": {}
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           }
         },
         "security": [
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "read",
+        "description": "List the sample models saved in the current workspace. Use a workspace session or a read or write key."
       },
       "post": {
         "tags": [
@@ -567,12 +809,25 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
@@ -582,7 +837,9 @@
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "write",
+        "description": "Place the model fields in data. Use the returned ID when issuing a test batch. Use a workspace session or a write key."
       }
     },
     "/v1/models/import": {
@@ -615,12 +872,25 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
@@ -630,7 +900,9 @@
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "write",
+        "description": "Send an array of 1 to 250 model objects, each with a data property. Check the input before importing it. Use a workspace session or a write key."
       }
     },
     "/v1/models/{mid}": {
@@ -665,17 +937,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "read",
+        "description": "Use the model ID as mid. Read the current version before making a change. Use a workspace session or a read or write key."
       },
       "put": {
         "tags": [
@@ -718,17 +1005,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "write",
+        "description": "Send the model data with the version you read. If the response is HTTP 409, fetch the model again. Use a workspace session or a write key."
       },
       "delete": {
         "tags": [
@@ -761,17 +1063,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "session",
+        "description": "Deletes a model that is still eligible for removal. Check the ID first. Sign in to your workspace. A bearer token alone cannot perform this action."
       }
     },
     "/v1/passports/batch": {
@@ -823,17 +1140,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "write",
+        "description": "Provide model_id and 1 to 10,000 distinct serials. Set confirm_public to true. Public sample data becomes accessible through the links. Use a workspace session or a write key."
       }
     },
     "/v1/qr-light": {
@@ -885,17 +1217,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "write",
+        "description": "Generate a shared QR link without a serial number for an eligible model. Set confirm_public to confirm public access to the sample data. Use a workspace session or a write key."
       }
     },
     "/v1/passports/{pid}/successor": {
@@ -956,17 +1303,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "write",
+        "description": "Link a successor using the previous passport ID. Supply the model, serial number and operation. Set confirm_public to true. Use a workspace session or a write key."
       }
     },
     "/v1/passports": {
@@ -1060,17 +1422,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "read",
+        "description": "Filter by model, batch or kind. Use offset and limit to page through the results, up to 200 entries per request. Use a workspace session or a read or write key."
       }
     },
     "/v1/batches/{bid}/export.csv": {
@@ -1120,24 +1497,41 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Export a batch",
             "content": {
-              "application/json": {
-                "schema": {}
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "read",
+        "description": "Download active links for one batch as CSV. Use generic, shopify or kaufland as the platform. Use a workspace session or a read or write key."
       }
     },
     "/v1/export.csv": {
@@ -1167,7 +1561,9 @@
                 }
               ],
               "title": "Bid"
-            }
+            },
+            "deprecated": true,
+            "description": "Ignored on the public workspace export. For one batch use GET /v1/batches/{bid}/export.csv."
           },
           {
             "name": "platform",
@@ -1187,24 +1583,41 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Export all active links",
             "content": {
-              "application/json": {
-                "schema": {}
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "read",
+        "description": "Download active links from the workspace. To limit the export to one batch, use the batch endpoint with bid in the path. Use a workspace session or a read or write key."
       }
     },
     "/v1/batches/{bid}/labels.pdf": {
@@ -1255,24 +1668,42 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Print batch labels",
             "content": {
-              "application/json": {
-                "schema": {}
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "read",
+        "description": "Get a PDF of active records in one batch. Increase offset for further pages. Each response can include up to 512 labels. Use a workspace session or a read or write key."
       }
     },
     "/v1/passports/{pid}": {
@@ -1307,17 +1738,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "read",
+        "description": "Read the workspace report for a passport ID. The internal ID differs from the serial number. Use a workspace session or a read or write key."
       }
     },
     "/v1/passports/{pid}/qr": {
@@ -1370,24 +1816,54 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Download a QR label",
             "content": {
-              "application/json": {
-                "schema": {}
+              "image/svg+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "read",
+        "description": "Choose svg, png or pdf as the format. The default is SVG. Test labels are for samples only. Use a workspace session or a read or write key."
       }
     },
     "/v1/passports/{pid}/dynamic": {
@@ -1432,17 +1908,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "write",
+        "description": "Send the allowed dynamic fields under data together with the current passport version. Use a workspace session or a write key."
       }
     },
     "/v1/passports/{pid}/recycle": {
@@ -1487,17 +1978,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "write",
+        "description": "Only for a test passport with waste status. Check the ID and confirm the final step explicitly with confirm. Use a workspace session or a write key."
       }
     },
     "/v1/models/{mid}/supplier-invite": {
@@ -1536,6 +2042,17 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "Supplier invitation created in the public pilot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "201": {
             "description": "Successful Response",
             "content": {
@@ -1544,17 +2061,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "write",
+        "description": "Select up to 60 field names in keys. An empty selection uses eligible missing fields. Keep the link private. Use a workspace session or a write key."
       }
     },
     "/v1/invites": {
@@ -1572,13 +2104,21 @@
                 "schema": {}
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           }
         },
         "security": [
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "read",
+        "description": "Review the status and expiry of supplier requests in your workspace. Use a workspace session or a read or write key."
       }
     },
     "/v1/supplier/{raw}": {
@@ -1613,12 +2153,21 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "link",
+        "description": "The private invitation link contains the raw access token. Share it only with its intended recipient. A private supplier link is required."
       },
       "post": {
         "tags": [
@@ -1635,6 +2184,19 @@
               "type": "string",
               "title": "Raw"
             }
+          },
+          {
+            "name": "X-BattAPI",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            },
+            "example": "1",
+            "description": "Send 1 on direct requests without a same-origin browser Origin. Never put an API key in this header."
           }
         ],
         "requestBody": {
@@ -1656,17 +2218,36 @@
               }
             }
           },
+          "403": {
+            "description": "Origin or request header rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxError"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "link",
+        "description": "Submit the requested file through the supplier link. The workspace owner can review the data. A private supplier link is required."
       }
     },
     "/v1/invites/{iid}/review": {
@@ -1711,17 +2292,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "session",
+        "description": "Use approve, reject or revoke with the current version. Include the selected keys when approving values. Sign in to your workspace. A bearer token alone cannot perform this action."
       }
     },
     "/v1/batches/{bid}/registry.json": {
@@ -1756,17 +2352,32 @@
               }
             }
           },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "read",
+        "description": "Preview the registry JSON for a passport batch in groups of up to 100 items. No data is submitted. Use a workspace session or a read or write key."
       }
     },
     "/v1/registry": {
@@ -1784,13 +2395,21 @@
                 "schema": {}
               }
             }
+          },
+          "401": {
+            "description": "Workspace or credentials required"
+          },
+          "403": {
+            "description": "Insufficient permission"
           }
         },
         "security": [
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-battapi-access": "read",
+        "description": "Submissions are disabled in this sandbox. The list is empty. Use a workspace session or a read or write key."
       }
     },
     "/files/{fid}": {
@@ -1823,10 +2442,13 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Get PDF evidence",
             "content": {
-              "application/json": {
-                "schema": {}
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
               }
             }
           },
@@ -1835,12 +2457,21 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SandboxError"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "x-battapi-access": "file",
+        "description": "Access depends on the visibility of the document and permissions for its associated passport. Access depends on the document permissions."
       }
     }
   },
@@ -1935,7 +2566,7 @@
           },
           "version": {
             "type": "integer",
-            "minimum": 1.0,
+            "minimum": 1,
             "title": "Version"
           }
         },
@@ -2037,12 +2668,14 @@
           "trial": {
             "type": "boolean",
             "title": "Trial",
-            "default": true
+            "default": true,
+            "description": "The public pilot only supports trial links."
           },
           "confirm_public": {
             "type": "boolean",
             "title": "Confirm Public",
-            "default": false
+            "default": false,
+            "description": "Must be true to publish public sample fields in the test area. Never use real data."
           }
         },
         "additionalProperties": false,
@@ -2116,8 +2749,8 @@
           },
           "days": {
             "type": "integer",
-            "maximum": 365.0,
-            "minimum": 1.0,
+            "maximum": 365,
+            "minimum": 1,
             "title": "Days",
             "default": 30
           }
@@ -2197,12 +2830,14 @@
           "trial": {
             "type": "boolean",
             "title": "Trial",
-            "default": true
+            "default": true,
+            "description": "The public pilot only supports trial links."
           },
           "confirm_public": {
             "type": "boolean",
             "title": "Confirm Public",
-            "default": false
+            "default": false,
+            "description": "Must be true to publish public sample fields in the test area. Never use real data."
           },
           "serials": {
             "items": {
@@ -2216,7 +2851,8 @@
           "register": {
             "type": "boolean",
             "title": "Register",
-            "default": false
+            "default": false,
+            "description": "Submissions are disabled on battapi.eu. Keep false."
           },
           "accept_overage": {
             "type": "boolean",
@@ -2252,12 +2888,14 @@
           "trial": {
             "type": "boolean",
             "title": "Trial",
-            "default": true
+            "default": true,
+            "description": "The public pilot only supports trial links."
           },
           "confirm_public": {
             "type": "boolean",
             "title": "Confirm Public",
-            "default": false
+            "default": false,
+            "description": "Must be true to publish public sample fields in the test area. Never use real data."
           },
           "serial": {
             "type": "string",
@@ -2326,6 +2964,79 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "SandboxError": {
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "properties": {
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "SandboxCheck": {
+        "type": "object",
+        "required": [
+          "data",
+          "errors",
+          "check"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "check": {
+            "type": "object",
+            "required": [
+              "answered",
+              "total",
+              "missing"
+            ],
+            "properties": {
+              "answered": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "required": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "documents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            }
+          }
+        }
       }
     },
     "securitySchemes": {
@@ -2334,5 +3045,9 @@
         "scheme": "bearer"
       }
     }
+  },
+  "externalDocs": {
+    "description": "BattAPI · API guide",
+    "url": "https://battapi.eu/en/docs"
   }
 }
