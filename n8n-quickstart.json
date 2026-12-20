@@ -1,0 +1,134 @@
+{
+  "name": "BattAPI | Match three battery serials to QR links · TEST",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "240708d5-11be-41ef-9aa9-5fd38e6fe7b1",
+      "name": "Start sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        280
+      ],
+      "notes": "Manual run only. No account or real data needed.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://battapi.eu/demo/en/bike/links.csv",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "text/csv"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "csv"
+            }
+          }
+        }
+      },
+      "id": "240708d5-11be-41ef-9aa9-5fd38e6fe7b2",
+      "name": "Get three test links",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        280
+      ],
+      "notes": "Read the public CSV. No API key, input file or upload.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const host = \"https://battapi.eu\";\nconst gtin = \"04012345678901\";\nconst prefix = \"/demo/en/bike/01/\" + gtin + \"/21/\";\nconst stock = [[\"B-17\", \"VL-DEMO-003\"], [\"A-03\", \"VL-DEMO-001\"], [\"B-08\", \"VL-DEMO-002\"]];\nconst header = \"gtin;serial;uid;battery_passport_url;battery_info_url;environment;eu_registration_id\";\n\n// This exact fixture is unquoted. For other CSV formats use a proper CSV parser.\nfunction match(text) {\n  const lines = text.replace(/^\\uFEFF/, \"\").replace(/\\r?\\n$/, \"\").split(/\\r?\\n/);\n  if (lines.shift() !== header || text.includes('\"')) throw new Error(\"Unexpected CSV format\");\n  const expected = new Set(stock.map(([, serial]) => gtin + \"/\" + serial));\n  const links = new Map();\n  for (const line of lines) {\n    const fields = line.split(\";\");\n    const [code, serial, uid, url, info, environment, registration] = fields;\n    const key = code + \"/\" + serial;\n    if (fields.length !== 7 || !expected.has(key) || links.has(key)) {\n      throw new Error(\"Duplicate or unknown GTIN and serial pair\");\n    }\n    if (environment !== \"TEST\" || info !== \"\" || registration !== \"\") {\n      throw new Error(\"Expected unregistered passport samples\");\n    }\n    if (url !== host + prefix + serial || uid !== \"DEMO-VL-\" + serial.slice(-1)) {\n      throw new Error(\"The test link or ID belongs to another battery\");\n    }\n    links.set(key, url);\n  }\n  if (links.size !== expected.size) throw new Error(\"One or more batteries lack a link\");\n  return stock.map(([bin, serial]) => ({\n    bin, gtin, serial, battery_passport_url: links.get(gtin + \"/\" + serial), environment: \"TEST\",\n  }));\n}\n\nconst records = $input.all();\nif (records.length !== 1 || typeof records[0].json.csv !== \"string\" ||\n    records[0].json.csv.length > 32768) {\n  throw new Error(\"Expected one public BattAPI sample\");\n}\nreturn match(records[0].json.csv).map(json => ({ json, pairedItem: { item: 0 } }));"
+      },
+      "id": "240708d5-11be-41ef-9aa9-5fd38e6fe7b3",
+      "name": "Match bins by GTIN and serial",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        280
+      ],
+      "notes": "Expect three rows. Bin B-08 must point to VL-DEMO-002. Anything other than the exact sample stops this run.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "delimiter": ";",
+          "fileName": "BattAPI-TEST.csv",
+          "headerRow": true
+        }
+      },
+      "id": "240708d5-11be-41ef-9aa9-5fd38e6fe7b4",
+      "name": "Download TEST CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1140,
+        280
+      ],
+      "notes": "Open the binary output to download the local CSV. Keep GTIN and serial as text when importing.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Start sample": {
+      "main": [
+        [
+          {
+            "node": "Get three test links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get three test links": {
+      "main": [
+        [
+          {
+            "node": "Match bins by GTIN and serial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match bins by GTIN and serial": {
+      "main": [
+        [
+          {
+            "node": "Download TEST CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

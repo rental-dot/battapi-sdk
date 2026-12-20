@@ -1,0 +1,802 @@
+{
+  "info": {
+    "name": "BattAPI | EU Battery Passport API · Serial numbers to CSV",
+    "description": "One e-bike battery model, three serial numbers and three different passport links. Check the sample, catch a missing manufacturer and resolve the second unit as JSON or a scannable QR.\n\n**Start here**  \nOpen the collection and choose **Run** or send a single request. If prompted, fork it into a private workspace first. Keep **No environment** selected. The seven requests are independent. There is no setup, API key or real inventory to supply.\n\n1. **Model data** · Review the Velora 720 sample. Compare the two validation results. A successful response can still list missing fields.\n2. **Serial numbers** · Keep the leading zero in the GTIN. Join on GTIN and serial together. Open the link ending in `VL-DEMO-002` as JSON or QR.\n3. **Model information** · The last CSV has one `battery_info_url` and no serial number. Keep this field separate from `battery_passport_url`.\n\n[Try the sample in a browser](https://battapi.eu/en/battery-passport/api) · [API reference](https://battapi.eu/en/docs) · [Python, Node.js and n8n](https://github.com/rental-dot/battapi-sdk) · [Plan a free pilot](https://battapi.eu/en/battery-passport/api#start-partner)\n\n**Deutsch**  \nStarte die Sammlung ohne Umgebung und ohne API-Schlüssel. Vergleiche die Prüfergebnisse mit und ohne Hersteller. Ordne im CSV-Export jedem Akku per GTIN und Seriennummer seinen eigenen Link zu. Der letzte Abruf zeigt den Unterschied zum reinen Modelllink.\n\n[Beispiel ausprobieren](https://battapi.eu/batteriepass/api) · [API-Dokumentation](https://battapi.eu/docs) · [Pilot für Integrationspartner](https://battapi.eu/batteriepass/api#start-partner)\n\nUse fictional data only. This sample reads existing test links and checks the supplied sample values. It cannot issue a passport, register a battery or place an order. This technical example does not certify compliance.\n\nNur fiktive Daten verwenden. Die Sammlung liest vorhandene Testlinks und prüft Musterwerte. Sie löst weder Veröffentlichung noch Registrierung oder Kauf aus.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "01  Read one e-bike battery model",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://battapi.eu/demo/en/bike/modell.json",
+          "protocol": "https",
+          "host": [
+            "battapi",
+            "eu"
+          ],
+          "path": [
+            "demo",
+            "en",
+            "bike",
+            "modell.json"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "The sample model provides shared attributes for all three batteries. Store GTIN as text, including its initial zero. Unit serial numbers appear in the export at step 04."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 and expected media type\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\").split(\";\")[0]).to.eql(\"application/json\");",
+              "});",
+              "const result = pm.response.json();",
+              "pm.test(\"GTIN keeps its leading zero\", function () {",
+              "  pm.expect(result.gtin).to.eql(\"04012345678901\");",
+              "});",
+              "pm.test(\"The e-bike sample has a manufacturer\", function () {",
+              "  pm.expect(result.category).to.eql(\"LMT\");",
+              "  pm.expect(result.model).to.eql(\"Velora 720\");",
+              "  pm.expect(result.manufacturer).to.eql(\"Nordlicht Energiesysteme (Demo)\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "response": [
+        {
+          "name": "Velora 720 · shared product data",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://battapi.eu/demo/en/bike/modell.json",
+              "protocol": "https",
+              "host": [
+                "battapi",
+                "eu"
+              ],
+              "path": [
+                "demo",
+                "en",
+                "bike",
+                "modell.json"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "_postman_previewlanguage": "json",
+          "cookie": [],
+          "body": "{\n  \"model\": \"Velora 720\",\n  \"manufacturer\": \"Nordlicht Energiesysteme (Demo)\",\n  \"category\": \"LMT\",\n  \"gtin\": \"04012345678901\",\n  \"energy\": 0.72,\n  \"nominalVoltage\": 36,\n  \"capacityAh\": 20,\n  \"weight\": 4.2,\n  \"chemistry\": \"lithiumIonLFP\",\n  \"address\": \"Musterstraße 1, 90402 Nürnberg\",\n  \"city\": \"Nürnberg\",\n  \"made\": \"2026-10\",\n  \"country\": \"DE\",\n  \"rechargeable\": \"yes\",\n  \"collection\": \"yes\",\n  \"language\": \"en-GB\",\n  \"bms\": \"yes\",\n  \"stationary\": \"no\",\n  \"batch\": \"TEST-26\",\n  \"registrant\": \"Nordlicht (Demo)\",\n  \"batteryStatus\": \"original\",\n  \"cycles\": 0,\n  \"expectedLifetimeCycles\": 1200,\n  \"raw\": [\n    \"lithium\",\n    \"graphite\",\n    \"copper\"\n  ],\n  \"powerLimit\": 750,\n  \"originalPowerCapability\": 500,\n  \"commercialWarrantyPeriod\": 24,\n  \"ratedCapacity\": 20,\n  \"remainingCapacity\": 20\n}"
+        }
+      ]
+    },
+    {
+      "name": "02  Check data completeness",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ],
+        "url": {
+          "raw": "https://battapi.eu/v1/validate",
+          "protocol": "https",
+          "host": [
+            "battapi",
+            "eu"
+          ],
+          "path": [
+            "v1",
+            "validate"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Send a fixed copy of the public sample. Inspect errors and check.missing separately. The sample intentionally has gaps. Validation neither stores a model nor registers a battery.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"Velora 720\",\n  \"manufacturer\": \"Nordlicht Energiesysteme (Demo)\",\n  \"category\": \"LMT\",\n  \"gtin\": \"04012345678901\",\n  \"energy\": 0.72,\n  \"nominalVoltage\": 36,\n  \"capacityAh\": 20,\n  \"weight\": 4.2,\n  \"chemistry\": \"lithiumIonLFP\",\n  \"address\": \"Musterstraße 1, 90402 Nürnberg\",\n  \"city\": \"Nürnberg\",\n  \"made\": \"2026-10\",\n  \"country\": \"DE\",\n  \"rechargeable\": \"yes\",\n  \"collection\": \"yes\",\n  \"language\": \"en-GB\",\n  \"bms\": \"yes\",\n  \"stationary\": \"no\",\n  \"batch\": \"TEST-26\",\n  \"registrant\": \"Nordlicht (Demo)\",\n  \"batteryStatus\": \"original\",\n  \"cycles\": 0,\n  \"expectedLifetimeCycles\": 1200,\n  \"raw\": [\n    \"lithium\",\n    \"graphite\",\n    \"copper\"\n  ],\n  \"powerLimit\": 750,\n  \"originalPowerCapability\": 500,\n  \"commercialWarrantyPeriod\": 24,\n  \"ratedCapacity\": 20,\n  \"remainingCapacity\": 20\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 and expected media type\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\").split(\";\")[0]).to.eql(\"application/json\");",
+              "});",
+              "const result = pm.response.json();",
+              "pm.test(\"No structural errors\", function () {",
+              "  pm.expect(result.errors).to.eql([]);",
+              "});",
+              "pm.test(\"Expected passport check and partial coverage\", function () {",
+              "  pm.expect(result.check.kind).to.eql(\"passport\");",
+              "  pm.expect(result.check.total).to.eql(71);",
+              "  pm.expect(result.check.answered).to.be.above(0).and.below(result.check.total);",
+              "  pm.expect(result.check.missing).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "pm.test(\"Manufacturer is present\", function () {",
+              "  pm.expect(result.check.missing).not.to.include(\"manufacturer\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "response": [
+        {
+          "name": "A valid structure with missing information",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-BattAPI",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "https://battapi.eu/v1/validate",
+              "protocol": "https",
+              "host": [
+                "battapi",
+                "eu"
+              ],
+              "path": [
+                "v1",
+                "validate"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"Velora 720\",\n  \"manufacturer\": \"Nordlicht Energiesysteme (Demo)\",\n  \"category\": \"LMT\",\n  \"gtin\": \"04012345678901\",\n  \"energy\": 0.72,\n  \"nominalVoltage\": 36,\n  \"capacityAh\": 20,\n  \"weight\": 4.2,\n  \"chemistry\": \"lithiumIonLFP\",\n  \"address\": \"Musterstraße 1, 90402 Nürnberg\",\n  \"city\": \"Nürnberg\",\n  \"made\": \"2026-10\",\n  \"country\": \"DE\",\n  \"rechargeable\": \"yes\",\n  \"collection\": \"yes\",\n  \"language\": \"en-GB\",\n  \"bms\": \"yes\",\n  \"stationary\": \"no\",\n  \"batch\": \"TEST-26\",\n  \"registrant\": \"Nordlicht (Demo)\",\n  \"batteryStatus\": \"original\",\n  \"cycles\": 0,\n  \"expectedLifetimeCycles\": 1200,\n  \"raw\": [\n    \"lithium\",\n    \"graphite\",\n    \"copper\"\n  ],\n  \"powerLimit\": 750,\n  \"originalPowerCapability\": 500,\n  \"commercialWarrantyPeriod\": 24,\n  \"ratedCapacity\": 20,\n  \"remainingCapacity\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "_postman_previewlanguage": "json",
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"model\": \"Velora 720\",\n    \"manufacturer\": \"Nordlicht Energiesysteme (Demo)\",\n    \"category\": \"LMT\",\n    \"gtin\": \"04012345678901\",\n    \"energy\": 0.72,\n    \"nominalVoltage\": 36,\n    \"capacityAh\": 20,\n    \"weight\": 4.2,\n    \"chemistry\": \"lithiumIonLFP\",\n    \"address\": \"Musterstraße 1, 90402 Nürnberg\",\n    \"city\": \"Nürnberg\",\n    \"made\": \"2026-10\",\n    \"country\": \"DE\",\n    \"rechargeable\": \"yes\",\n    \"collection\": \"yes\",\n    \"language\": \"en-GB\",\n    \"bms\": \"yes\",\n    \"stationary\": \"no\",\n    \"batch\": \"TEST-26\",\n    \"registrant\": \"Nordlicht (Demo)\",\n    \"batteryStatus\": \"original\",\n    \"cycles\": 0,\n    \"expectedLifetimeCycles\": 1200,\n    \"raw\": [\n      \"lithium\",\n      \"graphite\",\n      \"copper\"\n    ],\n    \"powerLimit\": 750,\n    \"originalPowerCapability\": 500,\n    \"commercialWarrantyPeriod\": 24,\n    \"ratedCapacity\": 20,\n    \"remainingCapacity\": 20\n  },\n  \"errors\": [],\n  \"check\": {\n    \"kind\": \"passport\",\n    \"required\": [\n      \"model\",\n      \"manufacturer\",\n      \"category\",\n      \"gtin\",\n      \"chemistry\",\n      \"capacityAh\",\n      \"nominalVoltage\",\n      \"weight\",\n      \"registrant\",\n      \"address\",\n      \"city\",\n      \"country\",\n      \"made\",\n      \"bms\",\n      \"agent\",\n      \"raw\",\n      \"renewableContentShare\",\n      \"minimalVoltage\",\n      \"maximumVoltage\",\n      \"originalPowerCapability\",\n      \"powerLimit\",\n      \"expectedLifetimeCycles\",\n      \"tempLow\",\n      \"tempHigh\",\n      \"initialRoundTripEnergyEfficiency\",\n      \"roundTripEfficiencyAtHalfCycleLife\",\n      \"internalCellResistance\",\n      \"internalPackResistance\",\n      \"cycleLifeChargeCRate\",\n      \"cycleLifeReferenceTest\",\n      \"tempTest\",\n      \"collection\",\n      \"declaration\",\n      \"disposal\",\n      \"detailedComposition\",\n      \"sparePartReplacementDetails\",\n      \"dismantlingInformation\",\n      \"safetyMeasures\",\n      \"complianceTestReportResults\",\n      \"ratedCapacity\",\n      \"capacityFade\",\n      \"powerCapability\",\n      \"powerFade\",\n      \"internalResistance\",\n      \"internalResistanceIncrease\",\n      \"expectedLifetimeCyclesRest\",\n      \"expectedLifetimeYears\",\n      \"remainingCapacity\",\n      \"batteryStatus\"\n    ],\n    \"missing\": [\n      \"agent\",\n      \"renewableContentShare\",\n      \"minimalVoltage\",\n      \"maximumVoltage\",\n      \"tempLow\",\n      \"tempHigh\",\n      \"initialRoundTripEnergyEfficiency\",\n      \"roundTripEfficiencyAtHalfCycleLife\",\n      \"internalCellResistance\",\n      \"internalPackResistance\",\n      \"cycleLifeChargeCRate\",\n      \"cycleLifeReferenceTest\",\n      \"tempTest\",\n      \"declaration\",\n      \"disposal\",\n      \"detailedComposition\",\n      \"sparePartReplacementDetails\",\n      \"dismantlingInformation\",\n      \"safetyMeasures\",\n      \"complianceTestReportResults\",\n      \"capacityFade\",\n      \"powerCapability\",\n      \"powerFade\",\n      \"internalResistance\",\n      \"internalResistanceIncrease\",\n      \"expectedLifetimeCyclesRest\",\n      \"expectedLifetimeYears\"\n    ],\n    \"answered\": 21,\n    \"total\": 71,\n    \"documents\": [],\n    \"version\": \"2.0.0\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "03  Catch a missing manufacturer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-BattAPI",
+            "value": "1"
+          }
+        ],
+        "url": {
+          "raw": "https://battapi.eu/v1/validate",
+          "protocol": "https",
+          "host": [
+            "battapi",
+            "eu"
+          ],
+          "path": [
+            "v1",
+            "validate"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "The same sample now omits manufacturer. The server still returns HTTP 200. Route a missing manufacturer to a data review before you proceed.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"Velora 720\",\n  \"category\": \"LMT\",\n  \"gtin\": \"04012345678901\",\n  \"energy\": 0.72,\n  \"nominalVoltage\": 36,\n  \"capacityAh\": 20,\n  \"weight\": 4.2,\n  \"chemistry\": \"lithiumIonLFP\",\n  \"address\": \"Musterstraße 1, 90402 Nürnberg\",\n  \"city\": \"Nürnberg\",\n  \"made\": \"2026-10\",\n  \"country\": \"DE\",\n  \"rechargeable\": \"yes\",\n  \"collection\": \"yes\",\n  \"language\": \"en-GB\",\n  \"bms\": \"yes\",\n  \"stationary\": \"no\",\n  \"batch\": \"TEST-26\",\n  \"registrant\": \"Nordlicht (Demo)\",\n  \"batteryStatus\": \"original\",\n  \"cycles\": 0,\n  \"expectedLifetimeCycles\": 1200,\n  \"raw\": [\n    \"lithium\",\n    \"graphite\",\n    \"copper\"\n  ],\n  \"powerLimit\": 750,\n  \"originalPowerCapability\": 500,\n  \"commercialWarrantyPeriod\": 24,\n  \"ratedCapacity\": 20,\n  \"remainingCapacity\": 20\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 and expected media type\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\").split(\";\")[0]).to.eql(\"application/json\");",
+              "});",
+              "const result = pm.response.json();",
+              "pm.test(\"The missing field is actionable\", function () {",
+              "  pm.expect(result.check.required).to.include(\"manufacturer\");",
+              "  pm.expect(result.check.missing).to.include(\"manufacturer\");",
+              "  pm.expect(result.data).not.to.have.property(\"manufacturer\");",
+              "});",
+              "pm.test(\"The sample is incomplete\", function () {",
+              "  pm.expect(result.check.answered).to.be.below(result.check.total);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "response": [
+        {
+          "name": "Missing field detected · manufacturer",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-BattAPI",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "https://battapi.eu/v1/validate",
+              "protocol": "https",
+              "host": [
+                "battapi",
+                "eu"
+              ],
+              "path": [
+                "v1",
+                "validate"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"Velora 720\",\n  \"category\": \"LMT\",\n  \"gtin\": \"04012345678901\",\n  \"energy\": 0.72,\n  \"nominalVoltage\": 36,\n  \"capacityAh\": 20,\n  \"weight\": 4.2,\n  \"chemistry\": \"lithiumIonLFP\",\n  \"address\": \"Musterstraße 1, 90402 Nürnberg\",\n  \"city\": \"Nürnberg\",\n  \"made\": \"2026-10\",\n  \"country\": \"DE\",\n  \"rechargeable\": \"yes\",\n  \"collection\": \"yes\",\n  \"language\": \"en-GB\",\n  \"bms\": \"yes\",\n  \"stationary\": \"no\",\n  \"batch\": \"TEST-26\",\n  \"registrant\": \"Nordlicht (Demo)\",\n  \"batteryStatus\": \"original\",\n  \"cycles\": 0,\n  \"expectedLifetimeCycles\": 1200,\n  \"raw\": [\n    \"lithium\",\n    \"graphite\",\n    \"copper\"\n  ],\n  \"powerLimit\": 750,\n  \"originalPowerCapability\": 500,\n  \"commercialWarrantyPeriod\": 24,\n  \"ratedCapacity\": 20,\n  \"remainingCapacity\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "_postman_previewlanguage": "json",
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"model\": \"Velora 720\",\n    \"category\": \"LMT\",\n    \"gtin\": \"04012345678901\",\n    \"energy\": 0.72,\n    \"nominalVoltage\": 36,\n    \"capacityAh\": 20,\n    \"weight\": 4.2,\n    \"chemistry\": \"lithiumIonLFP\",\n    \"address\": \"Musterstraße 1, 90402 Nürnberg\",\n    \"city\": \"Nürnberg\",\n    \"made\": \"2026-10\",\n    \"country\": \"DE\",\n    \"rechargeable\": \"yes\",\n    \"collection\": \"yes\",\n    \"language\": \"en-GB\",\n    \"bms\": \"yes\",\n    \"stationary\": \"no\",\n    \"batch\": \"TEST-26\",\n    \"registrant\": \"Nordlicht (Demo)\",\n    \"batteryStatus\": \"original\",\n    \"cycles\": 0,\n    \"expectedLifetimeCycles\": 1200,\n    \"raw\": [\n      \"lithium\",\n      \"graphite\",\n      \"copper\"\n    ],\n    \"powerLimit\": 750,\n    \"originalPowerCapability\": 500,\n    \"commercialWarrantyPeriod\": 24,\n    \"ratedCapacity\": 20,\n    \"remainingCapacity\": 20\n  },\n  \"errors\": [],\n  \"check\": {\n    \"kind\": \"passport\",\n    \"required\": [\n      \"model\",\n      \"manufacturer\",\n      \"category\",\n      \"gtin\",\n      \"chemistry\",\n      \"capacityAh\",\n      \"nominalVoltage\",\n      \"weight\",\n      \"registrant\",\n      \"address\",\n      \"city\",\n      \"country\",\n      \"made\",\n      \"bms\",\n      \"agent\",\n      \"raw\",\n      \"renewableContentShare\",\n      \"minimalVoltage\",\n      \"maximumVoltage\",\n      \"originalPowerCapability\",\n      \"powerLimit\",\n      \"expectedLifetimeCycles\",\n      \"tempLow\",\n      \"tempHigh\",\n      \"initialRoundTripEnergyEfficiency\",\n      \"roundTripEfficiencyAtHalfCycleLife\",\n      \"internalCellResistance\",\n      \"internalPackResistance\",\n      \"cycleLifeChargeCRate\",\n      \"cycleLifeReferenceTest\",\n      \"tempTest\",\n      \"collection\",\n      \"declaration\",\n      \"disposal\",\n      \"detailedComposition\",\n      \"sparePartReplacementDetails\",\n      \"dismantlingInformation\",\n      \"safetyMeasures\",\n      \"complianceTestReportResults\",\n      \"ratedCapacity\",\n      \"capacityFade\",\n      \"powerCapability\",\n      \"powerFade\",\n      \"internalResistance\",\n      \"internalResistanceIncrease\",\n      \"expectedLifetimeCyclesRest\",\n      \"expectedLifetimeYears\",\n      \"remainingCapacity\",\n      \"batteryStatus\"\n    ],\n    \"missing\": [\n      \"manufacturer\",\n      \"agent\",\n      \"renewableContentShare\",\n      \"minimalVoltage\",\n      \"maximumVoltage\",\n      \"tempLow\",\n      \"tempHigh\",\n      \"initialRoundTripEnergyEfficiency\",\n      \"roundTripEfficiencyAtHalfCycleLife\",\n      \"internalCellResistance\",\n      \"internalPackResistance\",\n      \"cycleLifeChargeCRate\",\n      \"cycleLifeReferenceTest\",\n      \"tempTest\",\n      \"declaration\",\n      \"disposal\",\n      \"detailedComposition\",\n      \"sparePartReplacementDetails\",\n      \"dismantlingInformation\",\n      \"safetyMeasures\",\n      \"complianceTestReportResults\",\n      \"capacityFade\",\n      \"powerCapability\",\n      \"powerFade\",\n      \"internalResistance\",\n      \"internalResistanceIncrease\",\n      \"expectedLifetimeCyclesRest\",\n      \"expectedLifetimeYears\"\n    ],\n    \"answered\": 20,\n    \"total\": 71,\n    \"documents\": [],\n    \"version\": \"2.0.0\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "04  Export passport links for three serials",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/csv"
+          }
+        ],
+        "url": {
+          "raw": "https://battapi.eu/demo/en/bike/links.csv",
+          "protocol": "https",
+          "host": [
+            "battapi",
+            "eu"
+          ],
+          "path": [
+            "demo",
+            "en",
+            "bike",
+            "links.csv"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "This public fixture contains three existing example links. Join each row to inventory by the pair of GTIN and serial. Never use row position alone. Keep GTIN and serial as text. Use a CSV parser with a semicolon delimiter for other files."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 and expected media type\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\").split(\";\")[0]).to.eql(\"text/csv\");",
+              "});",
+              "// These two fixed samples have no quoted or multiline values.",
+              "const rows = pm.response.text().replace(/^\\uFEFF/, \"\").trim().split(/\\r?\\n/).map(function (line) { return line.split(\";\"); });",
+              "const columns = rows.shift();",
+              "pm.test(\"Expected semicolon export\", function () {",
+              "  pm.expect(columns).to.eql([\"gtin\",\"serial\",\"uid\",\"battery_passport_url\",\"battery_info_url\",\"environment\",\"eu_registration_id\"]);",
+              "  rows.forEach(function (row) { pm.expect(row.length).to.eql(columns.length); });",
+              "});",
+              "pm.test(\"Each serial occurs once under the same GTIN\", function () {",
+              "  pm.expect(rows.map(function (row) { return row[1]; }).sort()).to.eql([\"VL-DEMO-001\",\"VL-DEMO-002\",\"VL-DEMO-003\"]);",
+              "  rows.forEach(function (row) { pm.expect(row[0]).to.eql(\"04012345678901\"); });",
+              "});",
+              "pm.test(\"Every URL resolves the right serial\", function () {",
+              "  rows.forEach(function (row) {",
+              "    pm.expect(row[3]).to.eql(\"https://battapi.eu/demo/en/bike/01/04012345678901/21/\" + row[1]);",
+              "    pm.expect(row[4]).to.eql(\"\");",
+              "  });",
+              "});",
+              "pm.test(\"All rows are tests with no EU registration ID\", function () {",
+              "  rows.forEach(function (row) {",
+              "    pm.expect(row[5]).to.eql(\"TEST\");",
+              "    pm.expect(row[6]).to.eql(\"\");",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "response": [
+        {
+          "name": "Three test units · three links",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/csv"
+              }
+            ],
+            "url": {
+              "raw": "https://battapi.eu/demo/en/bike/links.csv",
+              "protocol": "https",
+              "host": [
+                "battapi",
+                "eu"
+              ],
+              "path": [
+                "demo",
+                "en",
+                "bike",
+                "links.csv"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "text/csv; charset=utf-8"
+            }
+          ],
+          "_postman_previewlanguage": "text",
+          "cookie": [],
+          "body": "gtin;serial;uid;battery_passport_url;battery_info_url;environment;eu_registration_id\r\n04012345678901;VL-DEMO-001;DEMO-VL-1;https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-001;;TEST;\r\n04012345678901;VL-DEMO-002;DEMO-VL-2;https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002;;TEST;\r\n04012345678901;VL-DEMO-003;DEMO-VL-3;https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-003;;TEST;\r\n"
+        }
+      ]
+    },
+    {
+      "name": "05  Resolve VL-DEMO-002 as JSON",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002",
+          "protocol": "https",
+          "host": [
+            "battapi",
+            "eu"
+          ],
+          "path": [
+            "demo",
+            "en",
+            "bike",
+            "01",
+            "04012345678901",
+            "21",
+            "VL-DEMO-002"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Use Accept application/json for structured data. [Open the same test link in a browser](https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002) to see the scan page. Check the GTIN, the serial and the registration state together."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 and expected media type\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\").split(\";\")[0]).to.eql(\"application/json\");",
+              "});",
+              "const result = pm.response.json();",
+              "pm.test(\"Model and unit match\", function () {",
+              "  pm.expect(result.data.gtin).to.eql(\"04012345678901\");",
+              "  pm.expect(result.serial).to.eql(\"VL-DEMO-002\");",
+              "  pm.expect(result.kind).to.eql(\"passport\");",
+              "  pm.expect(result.url).to.eql(\"https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002\");",
+              "});",
+              "pm.test(\"This sample has no EU registration\", function () {",
+              "  pm.expect(result.trial).to.eql(true);",
+              "  pm.expect(result.example).to.eql(true);",
+              "  pm.expect(result.registered).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "response": [
+        {
+          "name": "VL-DEMO-002 · unregistered sample",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002",
+              "protocol": "https",
+              "host": [
+                "battapi",
+                "eu"
+              ],
+              "path": [
+                "demo",
+                "en",
+                "bike",
+                "01",
+                "04012345678901",
+                "21",
+                "VL-DEMO-002"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "_postman_previewlanguage": "json",
+          "cookie": [],
+          "body": "{\n  \"trial\": true,\n  \"example\": true,\n  \"kind\": \"passport\",\n  \"serial\": \"VL-DEMO-002\",\n  \"url\": \"https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002\",\n  \"data\": {\n    \"model\": \"Velora 720\",\n    \"manufacturer\": \"Nordlicht Energiesysteme (Demo)\",\n    \"category\": \"LMT\",\n    \"gtin\": \"04012345678901\",\n    \"energy\": 0.72,\n    \"nominalVoltage\": 36,\n    \"capacityAh\": 20,\n    \"weight\": 4.2,\n    \"chemistry\": \"lithiumIonLFP\",\n    \"address\": \"Musterstraße 1, 90402 Nürnberg\",\n    \"city\": \"Nürnberg\",\n    \"made\": \"2026-10\",\n    \"country\": \"DE\",\n    \"collection\": \"yes\",\n    \"batch\": \"TEST-26\",\n    \"registrant\": \"Nordlicht (Demo)\",\n    \"expectedLifetimeCycles\": 1200,\n    \"raw\": [\n      \"lithium\",\n      \"graphite\",\n      \"copper\"\n    ],\n    \"powerLimit\": 750,\n    \"originalPowerCapability\": 500,\n    \"commercialWarrantyPeriod\": 24\n  },\n  \"registered\": false\n}"
+        }
+      ]
+    },
+    {
+      "name": "06  Retrieve the matching QR as SVG",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "image/svg+xml"
+          }
+        ],
+        "url": {
+          "raw": "https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002.svg",
+          "protocol": "https",
+          "host": [
+            "battapi",
+            "eu"
+          ],
+          "path": [
+            "demo",
+            "en",
+            "bike",
+            "01",
+            "04012345678901",
+            "21",
+            "VL-DEMO-002.svg"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "View the [SVG in a browser](https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002.svg) and scan it with a phone. It should open VL-DEMO-002. Use only for a test print. The automated test checks the image format."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 and expected media type\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\").split(\";\")[0]).to.eql(\"image/svg+xml\");",
+              "});",
+              "pm.test(\"SVG contains a vector path\", function () {",
+              "  pm.expect(pm.response.text()).to.match(/^\\s*<svg\\b/);",
+              "  pm.expect(pm.response.text()).to.include(\"<path \");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "response": [
+        {
+          "name": "VL-DEMO-002 · test QR image",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "image/svg+xml"
+              }
+            ],
+            "url": {
+              "raw": "https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002.svg",
+              "protocol": "https",
+              "host": [
+                "battapi",
+                "eu"
+              ],
+              "path": [
+                "demo",
+                "en",
+                "bike",
+                "01",
+                "04012345678901",
+                "21",
+                "VL-DEMO-002.svg"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "image/svg+xml; charset=utf-8"
+            }
+          ],
+          "_postman_previewlanguage": "xml",
+          "cookie": [],
+          "body": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 315\"><rect fill=\"#ffffff\" width=\"315\" height=\"315\"/><path fill=\"#071b18\" d=\"M28,28h7v7h-7zM35,28h7v7h-7zM42,28h7v7h-7zM49,28h7v7h-7zM56,28h7v7h-7zM63,28h7v7h-7zM70,28h7v7h-7zM84,28h7v7h-7zM91,28h7v7h-7zM133,28h7v7h-7zM140,28h7v7h-7zM147,28h7v7h-7zM161,28h7v7h-7zM168,28h7v7h-7zM175,28h7v7h-7zM182,28h7v7h-7zM189,28h7v7h-7zM210,28h7v7h-7zM217,28h7v7h-7zM238,28h7v7h-7zM245,28h7v7h-7zM252,28h7v7h-7zM259,28h7v7h-7zM266,28h7v7h-7zM273,28h7v7h-7zM280,28h7v7h-7zM28,35h7v7h-7zM70,35h7v7h-7zM84,35h7v7h-7zM98,35h7v7h-7zM105,35h7v7h-7zM119,35h7v7h-7zM133,35h7v7h-7zM154,35h7v7h-7zM161,35h7v7h-7zM182,35h7v7h-7zM189,35h7v7h-7zM196,35h7v7h-7zM224,35h7v7h-7zM238,35h7v7h-7zM280,35h7v7h-7zM28,42h7v7h-7zM42,42h7v7h-7zM49,42h7v7h-7zM56,42h7v7h-7zM70,42h7v7h-7zM84,42h7v7h-7zM98,42h7v7h-7zM105,42h7v7h-7zM119,42h7v7h-7zM126,42h7v7h-7zM140,42h7v7h-7zM161,42h7v7h-7zM175,42h7v7h-7zM189,42h7v7h-7zM203,42h7v7h-7zM217,42h7v7h-7zM238,42h7v7h-7zM252,42h7v7h-7zM259,42h7v7h-7zM266,42h7v7h-7zM280,42h7v7h-7zM28,49h7v7h-7zM42,49h7v7h-7zM49,49h7v7h-7zM56,49h7v7h-7zM70,49h7v7h-7zM91,49h7v7h-7zM119,49h7v7h-7zM140,49h7v7h-7zM147,49h7v7h-7zM154,49h7v7h-7zM175,49h7v7h-7zM189,49h7v7h-7zM196,49h7v7h-7zM203,49h7v7h-7zM224,49h7v7h-7zM238,49h7v7h-7zM252,49h7v7h-7zM259,49h7v7h-7zM266,49h7v7h-7zM280,49h7v7h-7zM28,56h7v7h-7zM42,56h7v7h-7zM49,56h7v7h-7zM56,56h7v7h-7zM70,56h7v7h-7zM84,56h7v7h-7zM133,56h7v7h-7zM154,56h7v7h-7zM161,56h7v7h-7zM168,56h7v7h-7zM175,56h7v7h-7zM203,56h7v7h-7zM210,56h7v7h-7zM238,56h7v7h-7zM252,56h7v7h-7zM259,56h7v7h-7zM266,56h7v7h-7zM280,56h7v7h-7zM28,63h7v7h-7zM70,63h7v7h-7zM119,63h7v7h-7zM126,63h7v7h-7zM140,63h7v7h-7zM182,63h7v7h-7zM189,63h7v7h-7zM210,63h7v7h-7zM238,63h7v7h-7zM280,63h7v7h-7zM28,70h7v7h-7zM35,70h7v7h-7zM42,70h7v7h-7zM49,70h7v7h-7zM56,70h7v7h-7zM63,70h7v7h-7zM70,70h7v7h-7zM84,70h7v7h-7zM98,70h7v7h-7zM112,70h7v7h-7zM126,70h7v7h-7zM140,70h7v7h-7zM154,70h7v7h-7zM168,70h7v7h-7zM182,70h7v7h-7zM196,70h7v7h-7zM210,70h7v7h-7zM224,70h7v7h-7zM238,70h7v7h-7zM245,70h7v7h-7zM252,70h7v7h-7zM259,70h7v7h-7zM266,70h7v7h-7zM273,70h7v7h-7zM280,70h7v7h-7zM91,77h7v7h-7zM126,77h7v7h-7zM133,77h7v7h-7zM147,77h7v7h-7zM154,77h7v7h-7zM161,77h7v7h-7zM168,77h7v7h-7zM182,77h7v7h-7zM189,77h7v7h-7zM203,77h7v7h-7zM28,84h7v7h-7zM49,84h7v7h-7zM56,84h7v7h-7zM63,84h7v7h-7zM70,84h7v7h-7zM77,84h7v7h-7zM84,84h7v7h-7zM91,84h7v7h-7zM105,84h7v7h-7zM126,84h7v7h-7zM133,84h7v7h-7zM161,84h7v7h-7zM175,84h7v7h-7zM182,84h7v7h-7zM189,84h7v7h-7zM203,84h7v7h-7zM210,84h7v7h-7zM224,84h7v7h-7zM231,84h7v7h-7zM252,84h7v7h-7zM266,84h7v7h-7zM273,84h7v7h-7zM280,84h7v7h-7zM28,91h7v7h-7zM42,91h7v7h-7zM63,91h7v7h-7zM91,91h7v7h-7zM119,91h7v7h-7zM140,91h7v7h-7zM147,91h7v7h-7zM154,91h7v7h-7zM175,91h7v7h-7zM196,91h7v7h-7zM210,91h7v7h-7zM231,91h7v7h-7zM252,91h7v7h-7zM259,91h7v7h-7zM266,91h7v7h-7zM273,91h7v7h-7zM28,98h7v7h-7zM49,98h7v7h-7zM56,98h7v7h-7zM70,98h7v7h-7zM91,98h7v7h-7zM98,98h7v7h-7zM105,98h7v7h-7zM112,98h7v7h-7zM119,98h7v7h-7zM133,98h7v7h-7zM140,98h7v7h-7zM161,98h7v7h-7zM168,98h7v7h-7zM182,98h7v7h-7zM189,98h7v7h-7zM217,98h7v7h-7zM231,98h7v7h-7zM238,98h7v7h-7zM266,98h7v7h-7zM280,98h7v7h-7zM35,105h7v7h-7zM42,105h7v7h-7zM49,105h7v7h-7zM112,105h7v7h-7zM140,105h7v7h-7zM147,105h7v7h-7zM161,105h7v7h-7zM168,105h7v7h-7zM182,105h7v7h-7zM189,105h7v7h-7zM196,105h7v7h-7zM210,105h7v7h-7zM231,105h7v7h-7zM266,105h7v7h-7zM273,105h7v7h-7zM280,105h7v7h-7zM35,112h7v7h-7zM42,112h7v7h-7zM56,112h7v7h-7zM70,112h7v7h-7zM98,112h7v7h-7zM105,112h7v7h-7zM126,112h7v7h-7zM133,112h7v7h-7zM154,112h7v7h-7zM182,112h7v7h-7zM189,112h7v7h-7zM196,112h7v7h-7zM217,112h7v7h-7zM224,112h7v7h-7zM238,112h7v7h-7zM245,112h7v7h-7zM280,112h7v7h-7zM49,119h7v7h-7zM84,119h7v7h-7zM105,119h7v7h-7zM112,119h7v7h-7zM133,119h7v7h-7zM168,119h7v7h-7zM175,119h7v7h-7zM189,119h7v7h-7zM196,119h7v7h-7zM217,119h7v7h-7zM224,119h7v7h-7zM252,119h7v7h-7zM259,119h7v7h-7zM273,119h7v7h-7zM56,126h7v7h-7zM63,126h7v7h-7zM70,126h7v7h-7zM84,126h7v7h-7zM98,126h7v7h-7zM105,126h7v7h-7zM112,126h7v7h-7zM119,126h7v7h-7zM126,126h7v7h-7zM133,126h7v7h-7zM154,126h7v7h-7zM161,126h7v7h-7zM168,126h7v7h-7zM210,126h7v7h-7zM217,126h7v7h-7zM224,126h7v7h-7zM238,126h7v7h-7zM252,126h7v7h-7zM259,126h7v7h-7zM266,126h7v7h-7zM280,126h7v7h-7zM28,133h7v7h-7zM35,133h7v7h-7zM49,133h7v7h-7zM56,133h7v7h-7zM84,133h7v7h-7zM98,133h7v7h-7zM105,133h7v7h-7zM133,133h7v7h-7zM140,133h7v7h-7zM161,133h7v7h-7zM175,133h7v7h-7zM182,133h7v7h-7zM189,133h7v7h-7zM224,133h7v7h-7zM231,133h7v7h-7zM238,133h7v7h-7zM245,133h7v7h-7zM259,133h7v7h-7zM266,133h7v7h-7zM28,140h7v7h-7zM35,140h7v7h-7zM42,140h7v7h-7zM49,140h7v7h-7zM70,140h7v7h-7zM84,140h7v7h-7zM91,140h7v7h-7zM98,140h7v7h-7zM105,140h7v7h-7zM119,140h7v7h-7zM133,140h7v7h-7zM147,140h7v7h-7zM154,140h7v7h-7zM161,140h7v7h-7zM175,140h7v7h-7zM182,140h7v7h-7zM196,140h7v7h-7zM203,140h7v7h-7zM210,140h7v7h-7zM217,140h7v7h-7zM231,140h7v7h-7zM238,140h7v7h-7zM245,140h7v7h-7zM266,140h7v7h-7zM280,140h7v7h-7zM35,147h7v7h-7zM63,147h7v7h-7zM84,147h7v7h-7zM91,147h7v7h-7zM105,147h7v7h-7zM147,147h7v7h-7zM175,147h7v7h-7zM182,147h7v7h-7zM189,147h7v7h-7zM231,147h7v7h-7zM56,154h7v7h-7zM70,154h7v7h-7zM84,154h7v7h-7zM91,154h7v7h-7zM105,154h7v7h-7zM126,154h7v7h-7zM140,154h7v7h-7zM147,154h7v7h-7zM154,154h7v7h-7zM161,154h7v7h-7zM196,154h7v7h-7zM203,154h7v7h-7zM217,154h7v7h-7zM231,154h7v7h-7zM238,154h7v7h-7zM259,154h7v7h-7zM266,154h7v7h-7zM280,154h7v7h-7zM28,161h7v7h-7zM49,161h7v7h-7zM56,161h7v7h-7zM63,161h7v7h-7zM105,161h7v7h-7zM119,161h7v7h-7zM133,161h7v7h-7zM140,161h7v7h-7zM154,161h7v7h-7zM161,161h7v7h-7zM168,161h7v7h-7zM182,161h7v7h-7zM189,161h7v7h-7zM203,161h7v7h-7zM224,161h7v7h-7zM231,161h7v7h-7zM238,161h7v7h-7zM280,161h7v7h-7zM28,168h7v7h-7zM35,168h7v7h-7zM42,168h7v7h-7zM49,168h7v7h-7zM56,168h7v7h-7zM63,168h7v7h-7zM70,168h7v7h-7zM91,168h7v7h-7zM98,168h7v7h-7zM105,168h7v7h-7zM112,168h7v7h-7zM126,168h7v7h-7zM147,168h7v7h-7zM154,168h7v7h-7zM161,168h7v7h-7zM189,168h7v7h-7zM196,168h7v7h-7zM231,168h7v7h-7zM238,168h7v7h-7zM245,168h7v7h-7zM252,168h7v7h-7zM42,175h7v7h-7zM56,175h7v7h-7zM63,175h7v7h-7zM84,175h7v7h-7zM105,175h7v7h-7zM119,175h7v7h-7zM126,175h7v7h-7zM133,175h7v7h-7zM140,175h7v7h-7zM147,175h7v7h-7zM161,175h7v7h-7zM168,175h7v7h-7zM182,175h7v7h-7zM189,175h7v7h-7zM203,175h7v7h-7zM210,175h7v7h-7zM217,175h7v7h-7zM231,175h7v7h-7zM252,175h7v7h-7zM266,175h7v7h-7zM273,175h7v7h-7zM49,182h7v7h-7zM70,182h7v7h-7zM84,182h7v7h-7zM91,182h7v7h-7zM133,182h7v7h-7zM175,182h7v7h-7zM189,182h7v7h-7zM217,182h7v7h-7zM224,182h7v7h-7zM245,182h7v7h-7zM259,182h7v7h-7zM273,182h7v7h-7zM280,182h7v7h-7zM28,189h7v7h-7zM42,189h7v7h-7zM84,189h7v7h-7zM91,189h7v7h-7zM98,189h7v7h-7zM105,189h7v7h-7zM119,189h7v7h-7zM126,189h7v7h-7zM133,189h7v7h-7zM140,189h7v7h-7zM154,189h7v7h-7zM168,189h7v7h-7zM189,189h7v7h-7zM210,189h7v7h-7zM224,189h7v7h-7zM245,189h7v7h-7zM252,189h7v7h-7zM259,189h7v7h-7zM266,189h7v7h-7zM280,189h7v7h-7zM42,196h7v7h-7zM56,196h7v7h-7zM70,196h7v7h-7zM91,196h7v7h-7zM98,196h7v7h-7zM119,196h7v7h-7zM126,196h7v7h-7zM133,196h7v7h-7zM147,196h7v7h-7zM161,196h7v7h-7zM168,196h7v7h-7zM175,196h7v7h-7zM182,196h7v7h-7zM196,196h7v7h-7zM210,196h7v7h-7zM217,196h7v7h-7zM224,196h7v7h-7zM238,196h7v7h-7zM245,196h7v7h-7zM280,196h7v7h-7zM28,203h7v7h-7zM49,203h7v7h-7zM56,203h7v7h-7zM63,203h7v7h-7zM77,203h7v7h-7zM112,203h7v7h-7zM119,203h7v7h-7zM154,203h7v7h-7zM161,203h7v7h-7zM182,203h7v7h-7zM196,203h7v7h-7zM217,203h7v7h-7zM231,203h7v7h-7zM238,203h7v7h-7zM245,203h7v7h-7zM252,203h7v7h-7zM266,203h7v7h-7zM28,210h7v7h-7zM35,210h7v7h-7zM70,210h7v7h-7zM77,210h7v7h-7zM98,210h7v7h-7zM105,210h7v7h-7zM112,210h7v7h-7zM126,210h7v7h-7zM133,210h7v7h-7zM182,210h7v7h-7zM196,210h7v7h-7zM210,210h7v7h-7zM217,210h7v7h-7zM224,210h7v7h-7zM231,210h7v7h-7zM238,210h7v7h-7zM266,210h7v7h-7zM273,210h7v7h-7zM280,210h7v7h-7zM28,217h7v7h-7zM42,217h7v7h-7zM49,217h7v7h-7zM91,217h7v7h-7zM98,217h7v7h-7zM119,217h7v7h-7zM126,217h7v7h-7zM140,217h7v7h-7zM154,217h7v7h-7zM161,217h7v7h-7zM182,217h7v7h-7zM189,217h7v7h-7zM196,217h7v7h-7zM238,217h7v7h-7zM252,217h7v7h-7zM266,217h7v7h-7zM280,217h7v7h-7zM28,224h7v7h-7zM56,224h7v7h-7zM63,224h7v7h-7zM70,224h7v7h-7zM77,224h7v7h-7zM84,224h7v7h-7zM105,224h7v7h-7zM112,224h7v7h-7zM119,224h7v7h-7zM133,224h7v7h-7zM140,224h7v7h-7zM154,224h7v7h-7zM161,224h7v7h-7zM168,224h7v7h-7zM182,224h7v7h-7zM189,224h7v7h-7zM196,224h7v7h-7zM203,224h7v7h-7zM224,224h7v7h-7zM231,224h7v7h-7zM238,224h7v7h-7zM245,224h7v7h-7zM252,224h7v7h-7zM266,224h7v7h-7zM273,224h7v7h-7zM280,224h7v7h-7zM84,231h7v7h-7zM91,231h7v7h-7zM98,231h7v7h-7zM112,231h7v7h-7zM119,231h7v7h-7zM133,231h7v7h-7zM140,231h7v7h-7zM147,231h7v7h-7zM161,231h7v7h-7zM168,231h7v7h-7zM175,231h7v7h-7zM182,231h7v7h-7zM224,231h7v7h-7zM252,231h7v7h-7zM266,231h7v7h-7zM28,238h7v7h-7zM35,238h7v7h-7zM42,238h7v7h-7zM49,238h7v7h-7zM56,238h7v7h-7zM63,238h7v7h-7zM70,238h7v7h-7zM84,238h7v7h-7zM91,238h7v7h-7zM98,238h7v7h-7zM105,238h7v7h-7zM126,238h7v7h-7zM133,238h7v7h-7zM147,238h7v7h-7zM154,238h7v7h-7zM161,238h7v7h-7zM189,238h7v7h-7zM203,238h7v7h-7zM210,238h7v7h-7zM224,238h7v7h-7zM238,238h7v7h-7zM252,238h7v7h-7zM273,238h7v7h-7zM280,238h7v7h-7zM28,245h7v7h-7zM70,245h7v7h-7zM84,245h7v7h-7zM98,245h7v7h-7zM112,245h7v7h-7zM119,245h7v7h-7zM126,245h7v7h-7zM168,245h7v7h-7zM175,245h7v7h-7zM203,245h7v7h-7zM210,245h7v7h-7zM217,245h7v7h-7zM224,245h7v7h-7zM252,245h7v7h-7zM280,245h7v7h-7zM28,252h7v7h-7zM42,252h7v7h-7zM49,252h7v7h-7zM56,252h7v7h-7zM70,252h7v7h-7zM84,252h7v7h-7zM91,252h7v7h-7zM105,252h7v7h-7zM112,252h7v7h-7zM126,252h7v7h-7zM133,252h7v7h-7zM140,252h7v7h-7zM154,252h7v7h-7zM168,252h7v7h-7zM175,252h7v7h-7zM217,252h7v7h-7zM224,252h7v7h-7zM231,252h7v7h-7zM238,252h7v7h-7zM245,252h7v7h-7zM252,252h7v7h-7zM273,252h7v7h-7zM280,252h7v7h-7zM28,259h7v7h-7zM42,259h7v7h-7zM49,259h7v7h-7zM56,259h7v7h-7zM70,259h7v7h-7zM84,259h7v7h-7zM91,259h7v7h-7zM98,259h7v7h-7zM119,259h7v7h-7zM126,259h7v7h-7zM168,259h7v7h-7zM175,259h7v7h-7zM182,259h7v7h-7zM189,259h7v7h-7zM196,259h7v7h-7zM224,259h7v7h-7zM231,259h7v7h-7zM238,259h7v7h-7zM266,259h7v7h-7zM280,259h7v7h-7zM28,266h7v7h-7zM42,266h7v7h-7zM49,266h7v7h-7zM56,266h7v7h-7zM70,266h7v7h-7zM112,266h7v7h-7zM119,266h7v7h-7zM147,266h7v7h-7zM154,266h7v7h-7zM175,266h7v7h-7zM189,266h7v7h-7zM196,266h7v7h-7zM252,266h7v7h-7zM259,266h7v7h-7zM280,266h7v7h-7zM28,273h7v7h-7zM70,273h7v7h-7zM91,273h7v7h-7zM98,273h7v7h-7zM105,273h7v7h-7zM119,273h7v7h-7zM126,273h7v7h-7zM133,273h7v7h-7zM147,273h7v7h-7zM154,273h7v7h-7zM189,273h7v7h-7zM196,273h7v7h-7zM224,273h7v7h-7zM238,273h7v7h-7zM252,273h7v7h-7zM266,273h7v7h-7zM273,273h7v7h-7zM280,273h7v7h-7zM28,280h7v7h-7zM35,280h7v7h-7zM42,280h7v7h-7zM49,280h7v7h-7zM56,280h7v7h-7zM63,280h7v7h-7zM70,280h7v7h-7zM84,280h7v7h-7zM91,280h7v7h-7zM105,280h7v7h-7zM112,280h7v7h-7zM154,280h7v7h-7zM161,280h7v7h-7zM168,280h7v7h-7zM189,280h7v7h-7zM196,280h7v7h-7zM224,280h7v7h-7zM231,280h7v7h-7zM245,280h7v7h-7zM280,280h7v7h-7z\"/></svg>"
+        }
+      ]
+    },
+    {
+      "name": "07  Compare a model-level information link",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/csv"
+          }
+        ],
+        "url": {
+          "raw": "https://battapi.eu/demo/en/light/links.csv",
+          "protocol": "https",
+          "host": [
+            "battapi",
+            "eu"
+          ],
+          "path": [
+            "demo",
+            "en",
+            "light",
+            "links.csv"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "The comparison uses a different, fictional portable battery. Store its model-level information link in battery_info_url. Do not copy it into battery_passport_url or invent a serial."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 and expected media type\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\").split(\";\")[0]).to.eql(\"text/csv\");",
+              "});",
+              "// These two fixed samples have no quoted or multiline values.",
+              "const rows = pm.response.text().replace(/^\\uFEFF/, \"\").trim().split(/\\r?\\n/).map(function (line) { return line.split(\";\"); });",
+              "const columns = rows.shift();",
+              "pm.test(\"Expected semicolon export\", function () {",
+              "  pm.expect(columns).to.eql([\"gtin\",\"serial\",\"uid\",\"battery_passport_url\",\"battery_info_url\",\"environment\",\"eu_registration_id\"]);",
+              "  rows.forEach(function (row) { pm.expect(row.length).to.eql(columns.length); });",
+              "});",
+              "pm.test(\"A model link stays separate from a passport URL\", function () {",
+              "  pm.expect(rows).to.have.lengthOf(1);",
+              "  pm.expect(rows[0][0]).to.eql(\"04012345678932\");",
+              "  pm.expect(rows[0][1]).to.eql(\"\");",
+              "  pm.expect(rows[0][3]).to.eql(\"\");",
+              "  pm.expect(rows[0][4]).to.eql(\"https://battapi.eu/demo/en/light/01/04012345678932\");",
+              "});",
+              "pm.test(\"Test data only\", function () {",
+              "  pm.expect(rows[0][5]).to.eql(\"TEST\");",
+              "  pm.expect(rows[0][6]).to.eql(\"\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "response": [
+        {
+          "name": "One information link · no serial",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/csv"
+              }
+            ],
+            "url": {
+              "raw": "https://battapi.eu/demo/en/light/links.csv",
+              "protocol": "https",
+              "host": [
+                "battapi",
+                "eu"
+              ],
+              "path": [
+                "demo",
+                "en",
+                "light",
+                "links.csv"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "text/csv; charset=utf-8"
+            }
+          ],
+          "_postman_previewlanguage": "text",
+          "cookie": [],
+          "body": "gtin;serial;uid;battery_passport_url;battery_info_url;environment;eu_registration_id\r\n04012345678932;;DEMO-MI-1;;https://battapi.eu/demo/en/light/01/04012345678932;TEST;\r\n"
+        }
+      ]
+    }
+  ]
+}
