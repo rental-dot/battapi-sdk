@@ -1,0 +1,94 @@
+{
+  "aid": "battapi.eu:catalog",
+  "name": "BattAPI",
+  "description": "Battery passport tools for direct importers, stock systems and ecommerce teams. Public API examples use fictional data only.",
+  "type": "Index",
+  "image": "https://battapi.eu/mark.svg",
+  "url": "https://battapi.eu/.well-known/apis.json",
+  "created": "2026-12-21",
+  "modified": "2026-12-21",
+  "specificationVersion": "0.26",
+  "tags": [
+    "battery passport",
+    "Batteriepass",
+    "EU 2023/1542",
+    "GTIN",
+    "serial numbers",
+    "ERP",
+    "QR code"
+  ],
+  "maintainers": [
+    {
+      "FN": "BattAPI by YourFavoriteBed GmbH",
+      "email": "info@battapi.eu",
+      "url": "https://battapi.eu/impressum"
+    }
+  ],
+  "apis": [
+    {
+      "aid": "battapi.eu:battery-passport-check",
+      "name": "BattAPI Battery Passport Sample Check",
+      "description": "Free sample validator for EU battery passport integrators. Compare an e-bike battery, a storage unit above 2 kWh and one at exactly 2 kWh. Use fictional data only. Check both errors and missing fields on HTTP 200. This technical preview makes no compliance determination, issues no passport and submits nothing to a register.",
+      "humanURL": "https://battapi.eu/en/integrations",
+      "baseURL": "https://battapi.eu/v1/validate",
+      "image": "https://battapi.eu/mark.svg",
+      "version": "1.0.0",
+      "tags": [
+        "validation",
+        "batteries",
+        "LMT",
+        "storage",
+        "sandbox"
+      ],
+      "properties": [
+        {
+          "type": "Documentation",
+          "url": "https://battapi.eu/en/integrations",
+          "name": "Match a battery to a stock location"
+        },
+        {
+          "type": "APIReference",
+          "url": "https://battapi.eu/en/docs",
+          "name": "Full sandbox reference"
+        },
+        {
+          "type": "OpenAPI",
+          "url": "https://battapi.eu/battery-passport.openapi.json",
+          "name": "Public sample validator"
+        },
+        {
+          "type": "PostmanCollection",
+          "url": "https://battapi.eu/battery-passport.postman_collection.json",
+          "name": "Seven requests with example batteries"
+        },
+        {
+          "type": "SDKs",
+          "url": "https://battapi.eu/sdk.zip",
+          "name": "Python, Node.js and import adapters"
+        },
+        {
+          "type": "GitHubRepo",
+          "url": "https://github.com/rental-dot/battapi-sdk",
+          "name": "Source and tests"
+        }
+      ]
+    }
+  ],
+  "common": [
+    {
+      "type": "PrivacyPolicy",
+      "url": "https://battapi.eu/datenschutz",
+      "name": "Data protection"
+    },
+    {
+      "type": "Pricing",
+      "url": "https://battapi.eu/preise?lang=en",
+      "name": "Commercial price preview"
+    },
+    {
+      "type": "Contact",
+      "url": "https://battapi.eu/impressum",
+      "name": "Publisher"
+    }
+  ]
+}

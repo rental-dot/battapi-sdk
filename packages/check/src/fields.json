@@ -1,0 +1,470 @@
+{
+  "upi": [
+    1,
+    "Eindeutige Produktkennung",
+    "Unique product identifier",
+    "public"
+  ],
+  "model": [
+    7,
+    "Modellbezeichnung",
+    "Model",
+    "public"
+  ],
+  "manufacturer": [
+    3,
+    "Hersteller",
+    "Manufacturer",
+    "public"
+  ],
+  "category": [
+    6,
+    "Batteriekategorie",
+    "Battery category",
+    "public"
+  ],
+  "chemistry": [
+    12,
+    "Zellchemie",
+    "Chemistry",
+    "public"
+  ],
+  "capacityAh": [
+    11,
+    "Kapazität",
+    "Capacity",
+    "public"
+  ],
+  "nominalVoltage": [
+    27,
+    "Nennspannung",
+    "Nominal voltage",
+    "public"
+  ],
+  "weight": [
+    10,
+    "Gewicht",
+    "Weight",
+    "public"
+  ],
+  "registrant": [
+    2,
+    "Verantwortlicher Wirtschaftsakteur",
+    "Responsible operator",
+    "public"
+  ],
+  "address": [
+    4,
+    "Postanschrift des Herstellers",
+    "Manufacturer address",
+    "public"
+  ],
+  "website": [
+    5,
+    "Website",
+    "Website",
+    "public"
+  ],
+  "email": [
+    5,
+    "Kontaktadresse",
+    "Email",
+    "public"
+  ],
+  "batch": [
+    7,
+    "Chargennummer",
+    "Batch",
+    "public"
+  ],
+  "city": [
+    8,
+    "Herstellungsort",
+    "Production city",
+    "public"
+  ],
+  "country": [
+    8,
+    "Herstellungsland (ISO, z. B. DE)",
+    "Production country",
+    "public"
+  ],
+  "made": [
+    9,
+    "Herstellungsmonat",
+    "Production month",
+    "public"
+  ],
+  "otherChemistry": [
+    12,
+    "Bezeichnung der anderen Chemie",
+    "Other chemistry",
+    "public"
+  ],
+  "hazards": [
+    13,
+    "Gefahrstoffe außer Hg, Cd und Pb",
+    "Hazardous substances",
+    "public"
+  ],
+  "agent": [
+    14,
+    "Geeignetes Löschmittel laut Hersteller",
+    "Fire extinguishing agent",
+    "public"
+  ],
+  "raw": [
+    15,
+    "Kritische Rohstoffe über 0,1 Gew.-%",
+    "Critical raw materials",
+    "public"
+  ],
+  "composition": [
+    16,
+    "Zusammensetzung aus 12, 13 und 15",
+    "Composition",
+    "public"
+  ],
+  "carbonDeclaration": [
+    17,
+    "CO₂-Erklärung",
+    "Carbon footprint declaration",
+    "internal"
+  ],
+  "carbonLabel": [
+    18,
+    "CO₂-Klasse",
+    "Carbon label",
+    "internal"
+  ],
+  "dueDiligence": [
+    19,
+    "Sorgfaltsbericht",
+    "Due diligence",
+    "internal"
+  ],
+  "cobalt": [
+    20,
+    "Rezyklat Kobalt",
+    "Recycled cobalt",
+    "internal"
+  ],
+  "lithium": [
+    21,
+    "Rezyklat Lithium",
+    "Recycled lithium",
+    "internal"
+  ],
+  "nickel": [
+    22,
+    "Rezyklat Nickel",
+    "Recycled nickel",
+    "internal"
+  ],
+  "lead": [
+    23,
+    "Rezyklat Blei",
+    "Recycled lead",
+    "internal"
+  ],
+  "renewableContentShare": [
+    24,
+    "Anteil erneuerbarer Quellen",
+    "Renewable content",
+    "public"
+  ],
+  "ratedPublic": [
+    25,
+    "Bemessungskapazität aus 11",
+    "Rated performance",
+    "public"
+  ],
+  "minimalVoltage": [
+    26,
+    "Mindestspannung",
+    "Minimum voltage",
+    "public"
+  ],
+  "maximumVoltage": [
+    28,
+    "Höchstspannung",
+    "Maximum voltage",
+    "public"
+  ],
+  "originalPowerCapability": [
+    29,
+    "Ursprüngliche Leistung",
+    "Original power",
+    "public"
+  ],
+  "powerLimit": [
+    30,
+    "Leistungsgrenze",
+    "Power limit",
+    "public"
+  ],
+  "expectedLifetimeCycles": [
+    31,
+    "Erwartete Lebensdauer",
+    "Expected lifetime in cycles",
+    "public"
+  ],
+  "capacityExhaustionThreshold": [
+    33,
+    "Erschöpfungsschwelle",
+    "Capacity exhaustion threshold",
+    "public"
+  ],
+  "tempLow": [
+    34,
+    "Lagertemperatur min.",
+    "Minimum storage temperature",
+    "public"
+  ],
+  "tempHigh": [
+    34,
+    "Lagertemperatur max.",
+    "Maximum storage temperature",
+    "public"
+  ],
+  "commercialWarrantyPeriod": [
+    35,
+    "Herstellergarantie",
+    "Commercial warranty",
+    "public"
+  ],
+  "initialRoundTripEnergyEfficiency": [
+    36,
+    "Wirkungsgrad zu Beginn",
+    "Initial efficiency",
+    "public"
+  ],
+  "roundTripEfficiencyAtHalfCycleLife": [
+    37,
+    "Wirkungsgrad nach halber Lebensdauer",
+    "Half-life efficiency",
+    "public"
+  ],
+  "internalCellResistance": [
+    38,
+    "Innenwiderstand der Zelle",
+    "Cell resistance",
+    "public"
+  ],
+  "internalPackResistance": [
+    38,
+    "Innenwiderstand des Packs",
+    "Pack resistance",
+    "public"
+  ],
+  "cycleLifeChargeCRate": [
+    39,
+    "Laderate des Zyklentests",
+    "Charge C-rate",
+    "public"
+  ],
+  "cycleLifeDischargeCRate": [
+    40,
+    "Entladerate des Zyklentests",
+    "Discharge C-rate",
+    "public"
+  ],
+  "cycleLifeReferenceTest": [
+    32,
+    "Referenztest für Zyklen",
+    "Reference cycle test",
+    "public"
+  ],
+  "tempTest": [
+    34,
+    "Referenztest zur Lagerung",
+    "Storage test reference",
+    "public"
+  ],
+  "collection": [
+    41,
+    "Symbol für getrennte Sammlung vorhanden",
+    "Separate collection mark",
+    "public"
+  ],
+  "symbols": [
+    42,
+    "Chemische Kennzeichnung",
+    "Chemical marking",
+    "public"
+  ],
+  "declaration": [
+    43,
+    "EU-Konformitätserklärung",
+    "EU declaration of conformity",
+    "public"
+  ],
+  "disposal": [
+    44,
+    "Abfallvermeidung und Rückgabe",
+    "Prevention and return of waste",
+    "public"
+  ],
+  "instructions": [
+    45,
+    "Digitale Gebrauchsanweisung",
+    "Digital instructions",
+    "internal"
+  ],
+  "detailedComposition": [
+    46,
+    "Detaillierte Zellzusammensetzung",
+    "Detailed composition",
+    "legitimate_interest"
+  ],
+  "sparePartReplacementDetails": [
+    47,
+    "Ersatzteile und Bezugsquellen",
+    "Spare parts and suppliers",
+    "legitimate_interest"
+  ],
+  "dismantlingInformation": [
+    48,
+    "Demontageanleitung",
+    "Disassembly instructions",
+    "legitimate_interest"
+  ],
+  "safetyMeasures": [
+    49,
+    "Schutzmaßnahmen",
+    "Safety measures",
+    "legitimate_interest"
+  ],
+  "complianceTestReportResults": [
+    50,
+    "Prüfberichte zur Konformität",
+    "Compliance test reports",
+    "authority"
+  ],
+  "ratedCapacity": [
+    51,
+    "Bemessungskapazität",
+    "Rated capacity",
+    "legitimate_interest"
+  ],
+  "capacityFade": [
+    52,
+    "Kapazitätsverlust",
+    "Capacity fade",
+    "legitimate_interest"
+  ],
+  "powerCapability": [
+    53,
+    "Leistung",
+    "Power capability",
+    "legitimate_interest"
+  ],
+  "powerFade": [
+    54,
+    "Leistungsverlust",
+    "Power fade",
+    "legitimate_interest"
+  ],
+  "internalResistance": [
+    55,
+    "Innenwiderstand",
+    "Internal resistance",
+    "legitimate_interest"
+  ],
+  "internalResistanceIncrease": [
+    56,
+    "Widerstandszunahme",
+    "Resistance increase",
+    "legitimate_interest"
+  ],
+  "roundTripEnergyEfficiency": [
+    57,
+    "Aktueller Wirkungsgrad",
+    "Current round-trip efficiency",
+    "legitimate_interest"
+  ],
+  "roundTripEnergyEfficiencyFade": [
+    58,
+    "Wirkungsgradverlust",
+    "Efficiency fade",
+    "legitimate_interest"
+  ],
+  "expectedLifetimeCyclesRest": [
+    59,
+    "Verbleibende Zyklen",
+    "Cycles remaining",
+    "legitimate_interest"
+  ],
+  "expectedLifetimeYears": [
+    60,
+    "Erwartete Lebensdauer",
+    "Expected lifetime in years",
+    "legitimate_interest"
+  ],
+  "stateOfCertifiedEnergy": [
+    61,
+    "Zertifizierter Energiezustand (SOCE)",
+    "State of certified energy",
+    "legitimate_interest"
+  ],
+  "remainingCapacity": [
+    62,
+    "Restkapazität",
+    "Remaining capacity",
+    "legitimate_interest"
+  ],
+  "remainingPowerCapability": [
+    63,
+    "Restleistung",
+    "Remaining power",
+    "legitimate_interest"
+  ],
+  "remainingRoundTripEfficiency": [
+    64,
+    "Restwirkungsgrad",
+    "Remaining efficiency",
+    "legitimate_interest"
+  ],
+  "selfDischargingRate": [
+    65,
+    "Selbstentladungsrate",
+    "Self-discharge rate",
+    "legitimate_interest"
+  ],
+  "ohmicResistance": [
+    66,
+    "Ohmscher Widerstand",
+    "Ohmic resistance",
+    "legitimate_interest"
+  ],
+  "batteryStatus": [
+    67,
+    "Batteriestatus",
+    "Battery status",
+    "legitimate_interest"
+  ],
+  "cycles": [
+    68,
+    "Lade- und Entladezyklen",
+    "Charge and discharge cycles",
+    "legitimate_interest"
+  ],
+  "negativeEvents": [
+    69,
+    "Besondere Vorkommnisse",
+    "Negative events",
+    "legitimate_interest"
+  ],
+  "environmentalConditionHistogramSet": [
+    70,
+    "Umgebungsbedingungen (JSON)",
+    "Environmental histogram",
+    "legitimate_interest"
+  ],
+  "stateOfChargeHistogram": [
+    71,
+    "Ladezustandsverteilung (JSON)",
+    "State of charge histogram",
+    "legitimate_interest"
+  ]
+}

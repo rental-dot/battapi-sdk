@@ -1,0 +1,138 @@
+{
+  "name": "BattAPI · 3 sample models → battery passport gap check (pilot)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": null,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Choose a new authenticated TEST webhook"
+        },
+        "interface": [
+          {
+            "name": "sample",
+            "type": "text",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDecompression": true
+      },
+      "filter": {
+        "name": "Allow listed examples only",
+        "conditions": [
+          [
+            {
+              "a": "{{1.sample}}",
+              "b": "bike",
+              "o": "text:equal"
+            }
+          ],
+          [
+            {
+              "a": "{{1.sample}}",
+              "b": "storage",
+              "o": "text:equal"
+            }
+          ],
+          [
+            {
+              "a": "{{1.sample}}",
+              "b": "limit",
+              "o": "text:equal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "url": "https://app.battapi.eu/v1/validate",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "data": "{\"model\":\"TRAIN-48\",\"manufacturer\":\"BattAPI training model\",\"chemistry\":\"lithiumIonLFP\",\"gtin\":\"04012345678901\",\"category\":\"{{switch(1.sample; \"bike\"; \"LMT\"; \"limit\"; \"IND\"; \"IND\")}}\",\"nominalVoltage\":{{switch(1.sample; \"bike\"; 36; \"limit\"; 10; 48)}},\"capacityAh\":{{switch(1.sample; \"bike\"; 15; \"limit\"; 200; 100)}},\"energy\":{{switch(1.sample; \"bike\"; 0.54; \"limit\"; 2; 4.8)}}}",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "authUser": "",
+        "authPass": "",
+        "timeout": "15",
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": false,
+        "followAllRedirects": false,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "serializeUrl": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Check the selected fictional battery only"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "gateway:WebhookRespond",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "status": "200",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"pilot\":true,\"registered\":false,\"kind\":\"{{2.data.check.kind}}\",\"answered\":{{2.data.check.answered}},\"total\":{{2.data.check.total}},\"reader\":\"https://app.battapi.eu/dateicheck?lang=en&src=integration\"}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Return the result without sending a message"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 1,
+      "autoCommit": true,
+      "sequential": true,
+      "confidential": true,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

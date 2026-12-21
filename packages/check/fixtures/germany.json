@@ -1,0 +1,15 @@
+{
+  "Herstellername": "Musterenergie Nord GmbH",
+  "Modellbezeichnung": "TRAIN-48",
+  "Kategorie": "Industriebatterie",
+  "Nennkapazität": "100000 mAh",
+  "Nennspannung": "48000 mV",
+  "Energie": "4,8 kWh",
+  "Zellchemie": "LFP",
+  "Gewicht": "38,5 kg",
+  "Wiederaufladbar": "ja",
+  "Stationärer Speicher": "ja",
+  "Batteriemanagementsystem": "ja",
+  "GTIN": "04012345678901",
+  "Seriennummer": "TRAIN-0001"
+}

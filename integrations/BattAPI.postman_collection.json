@@ -1,0 +1,320 @@
+{
+  "info": {
+    "name": "BattAPI · Three scope checks and four shop samples",
+    "description": "Compare a small LMT pack, an industrial energy system and exactly 2 kWh. No sign-in. Test endpoint only. No documents, no payments and no registration. Try your own files in the browser at https://app.battapi.eu/dateicheck?lang=en&src=integration .",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "POST · bike",
+      "request": {
+        "method": "POST",
+        "url": "https://app.battapi.eu/v1/validate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"TRAIN-48\",\n  \"manufacturer\": \"BattAPI training model\",\n  \"chemistry\": \"lithiumIonLFP\",\n  \"gtin\": \"04012345678901\",\n  \"category\": \"LMT\",\n  \"nominalVoltage\": 36,\n  \"capacityAh\": 15,\n  \"energy\": 0.54\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Only fictional model values are included."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response=pm.response.json();",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Route is passport\",()=>pm.expect(response.check.kind).to.equal(\"passport\"));",
+              "pm.test(\"GTIN matches training data\",()=>pm.expect(response.data.gtin).to.equal(\"04012345678901\"));",
+              "pm.test(\"Gaps remain visible\",()=>pm.expect(response.check.missing.length).to.be.above(0));",
+              "pm.test(\"No value errors\",()=>pm.expect(response.errors).to.have.lengthOf(0));",
+              "pm.test(\"No public URL issued\",()=>pm.expect(response).to.not.have.property(\"url\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST · storage",
+      "request": {
+        "method": "POST",
+        "url": "https://app.battapi.eu/v1/validate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"TRAIN-48\",\n  \"manufacturer\": \"BattAPI training model\",\n  \"chemistry\": \"lithiumIonLFP\",\n  \"gtin\": \"04012345678901\",\n  \"category\": \"IND\",\n  \"nominalVoltage\": 48,\n  \"capacityAh\": 100,\n  \"energy\": 4.8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Only fictional model values are included."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response=pm.response.json();",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Route is passport\",()=>pm.expect(response.check.kind).to.equal(\"passport\"));",
+              "pm.test(\"GTIN matches training data\",()=>pm.expect(response.data.gtin).to.equal(\"04012345678901\"));",
+              "pm.test(\"Gaps remain visible\",()=>pm.expect(response.check.missing.length).to.be.above(0));",
+              "pm.test(\"No value errors\",()=>pm.expect(response.errors).to.have.lengthOf(0));",
+              "pm.test(\"No public URL issued\",()=>pm.expect(response).to.not.have.property(\"url\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST · limit",
+      "request": {
+        "method": "POST",
+        "url": "https://app.battapi.eu/v1/validate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"TRAIN-48\",\n  \"manufacturer\": \"BattAPI training model\",\n  \"chemistry\": \"lithiumIonLFP\",\n  \"gtin\": \"04012345678901\",\n  \"category\": \"IND\",\n  \"nominalVoltage\": 10,\n  \"capacityAh\": 200,\n  \"energy\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Only fictional model values are included."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response=pm.response.json();",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Route is light\",()=>pm.expect(response.check.kind).to.equal(\"light\"));",
+              "pm.test(\"GTIN matches training data\",()=>pm.expect(response.data.gtin).to.equal(\"04012345678901\"));",
+              "pm.test(\"Gaps remain visible\",()=>pm.expect(response.check.missing.length).to.be.above(0));",
+              "pm.test(\"No value errors\",()=>pm.expect(response.errors).to.have.lengthOf(0));",
+              "pm.test(\"No public URL issued\",()=>pm.expect(response).to.not.have.property(\"url\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST · shopify",
+      "request": {
+        "method": "POST",
+        "url": "https://app.battapi.eu/v1/validate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"TRAIN-BA01\",\n  \"category\": \"LMT\",\n  \"nominalVoltage\": 36,\n  \"capacityAh\": 15,\n  \"energy\": 0.54,\n  \"chemistry\": \"lithiumIonLFP\",\n  \"manufacturer\": \"BattAPI training model\",\n  \"gtin\": \"04012345678314\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Only fictional model values are included."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response=pm.response.json();",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Route is passport\",()=>pm.expect(response.check.kind).to.equal(\"passport\"));",
+              "pm.test(\"GTIN matches training data\",()=>pm.expect(response.data.gtin).to.equal(\"04012345678314\"));",
+              "pm.test(\"Gaps remain visible\",()=>pm.expect(response.check.missing.length).to.be.above(0));",
+              "pm.test(\"No value errors\",()=>pm.expect(response.errors).to.have.lengthOf(0));",
+              "pm.test(\"No public URL issued\",()=>pm.expect(response).to.not.have.property(\"url\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST · shopware",
+      "request": {
+        "method": "POST",
+        "url": "https://app.battapi.eu/v1/validate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"TRAIN-BA02\",\n  \"category\": \"IND\",\n  \"nominalVoltage\": 48,\n  \"capacityAh\": 100,\n  \"energy\": 4.8,\n  \"chemistry\": \"lithiumIonLFP\",\n  \"manufacturer\": \"BattAPI training model\",\n  \"gtin\": \"04012345678321\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Only fictional model values are included."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response=pm.response.json();",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Route is passport\",()=>pm.expect(response.check.kind).to.equal(\"passport\"));",
+              "pm.test(\"GTIN matches training data\",()=>pm.expect(response.data.gtin).to.equal(\"04012345678321\"));",
+              "pm.test(\"Gaps remain visible\",()=>pm.expect(response.check.missing.length).to.be.above(0));",
+              "pm.test(\"No value errors\",()=>pm.expect(response.errors).to.have.lengthOf(0));",
+              "pm.test(\"No public URL issued\",()=>pm.expect(response).to.not.have.property(\"url\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST · woocommerce",
+      "request": {
+        "method": "POST",
+        "url": "https://app.battapi.eu/v1/validate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"TRAIN-BA03\",\n  \"category\": \"IND\",\n  \"nominalVoltage\": 12.8,\n  \"capacityAh\": 200,\n  \"energy\": 2.56,\n  \"chemistry\": \"lithiumIonLFP\",\n  \"manufacturer\": \"BattAPI training model\",\n  \"gtin\": \"04012345678338\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Only fictional model values are included."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response=pm.response.json();",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Route is passport\",()=>pm.expect(response.check.kind).to.equal(\"passport\"));",
+              "pm.test(\"GTIN matches training data\",()=>pm.expect(response.data.gtin).to.equal(\"04012345678338\"));",
+              "pm.test(\"Gaps remain visible\",()=>pm.expect(response.check.missing.length).to.be.above(0));",
+              "pm.test(\"No value errors\",()=>pm.expect(response.errors).to.have.lengthOf(0));",
+              "pm.test(\"No public URL issued\",()=>pm.expect(response).to.not.have.property(\"url\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST · jtl",
+      "request": {
+        "method": "POST",
+        "url": "https://app.battapi.eu/v1/validate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"TRAIN-BA04\",\n  \"category\": \"LMT\",\n  \"nominalVoltage\": 48,\n  \"capacityAh\": 12.5,\n  \"energy\": 0.6,\n  \"chemistry\": \"lithiumIonLFP\",\n  \"manufacturer\": \"BattAPI training model\",\n  \"gtin\": \"04012345678345\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Only fictional model values are included."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response=pm.response.json();",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Route is passport\",()=>pm.expect(response.check.kind).to.equal(\"passport\"));",
+              "pm.test(\"GTIN matches training data\",()=>pm.expect(response.data.gtin).to.equal(\"04012345678345\"));",
+              "pm.test(\"Gaps remain visible\",()=>pm.expect(response.check.missing.length).to.be.above(0));",
+              "pm.test(\"No value errors\",()=>pm.expect(response.errors).to.have.lengthOf(0));",
+              "pm.test(\"No public URL issued\",()=>pm.expect(response).to.not.have.property(\"url\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

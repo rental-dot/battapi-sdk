@@ -1,0 +1,245 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "BattAPI Battery Passport Sample Check",
+    "version": "1.0.0",
+    "description": "Free sample validator for EU battery passport integrators. Compare an e-bike battery, a storage unit above 2 kWh and one at exactly 2 kWh. Use fictional data only. Check both errors and missing fields on HTTP 200. This technical preview makes no compliance determination, issues no passport and submits nothing to a register.",
+    "license": {
+      "name": "MIT (example specification only)",
+      "url": "https://github.com/rental-dot/battapi-sdk/blob/main/LICENSE"
+    },
+    "contact": {
+      "name": "BattAPI by YourFavoriteBed GmbH",
+      "url": "https://battapi.eu/en/integrations",
+      "email": "info@battapi.eu"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://battapi.eu",
+      "description": "Public sandbox for fictional records"
+    }
+  ],
+  "paths": {
+    "/v1/validate": {
+      "post": {
+        "operationId": "checkBatterySample",
+        "summary": "Validate a fictional model",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "category",
+                  "model",
+                  "manufacturer",
+                  "chemistry",
+                  "gtin",
+                  "energy",
+                  "capacityAh",
+                  "nominalVoltage"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "maxLength": 90,
+                    "description": "Fictional model identifier",
+                    "minLength": 1
+                  },
+                  "manufacturer": {
+                    "type": "string",
+                    "maxLength": 90,
+                    "description": "Fictional training company",
+                    "minLength": 1
+                  },
+                  "chemistry": {
+                    "type": "string",
+                    "maxLength": 90,
+                    "description": "Battery chemistry identifier used by the sandbox",
+                    "minLength": 1
+                  },
+                  "gtin": {
+                    "type": "string",
+                    "pattern": "^[0-9]{14}$",
+                    "description": "Fictional 14-digit GTIN as text, with check digit."
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "IND",
+                      "LMT"
+                    ],
+                    "description": "LMT for the e-bike example or IND for the storage examples"
+                  },
+                  "nominalVoltage": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "description": "Nominal voltage in volts"
+                  },
+                  "capacityAh": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "description": "Capacity in ampere-hours"
+                  },
+                  "energy": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "description": "Declared energy in kWh. The industrial example at exactly 2 kWh follows the model information route."
+                  }
+                }
+              },
+              "examples": {
+                "bike": {
+                  "value": {
+                    "model": "TRAIN-48",
+                    "manufacturer": "BattAPI training model",
+                    "chemistry": "lithiumIonLFP",
+                    "gtin": "04012345678901",
+                    "category": "LMT",
+                    "nominalVoltage": 36,
+                    "capacityAh": 15,
+                    "energy": 0.54
+                  },
+                  "summary": "0.54 kWh e-bike battery"
+                },
+                "storage": {
+                  "value": {
+                    "model": "TRAIN-48",
+                    "manufacturer": "BattAPI training model",
+                    "chemistry": "lithiumIonLFP",
+                    "gtin": "04012345678901",
+                    "category": "IND",
+                    "nominalVoltage": 48,
+                    "capacityAh": 100,
+                    "energy": 4.8
+                  },
+                  "summary": "4.8 kWh industrial battery"
+                },
+                "limit": {
+                  "value": {
+                    "model": "TRAIN-48",
+                    "manufacturer": "BattAPI training model",
+                    "chemistry": "lithiumIonLFP",
+                    "gtin": "04012345678901",
+                    "category": "IND",
+                    "nominalVoltage": 10,
+                    "capacityAh": 200,
+                    "energy": 2
+                  },
+                  "summary": "Exactly 2 kWh industrial battery"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inspect data and errors before using the technical pre-check. An empty errors list does not imply a complete passport.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "errors",
+                    "check"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "check": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "passport",
+                            "light",
+                            "unknown"
+                          ]
+                        },
+                        "answered": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "missing": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "description": "The technical validator and the local version 5 timing analysis group gaps differently. The counts are not a compliance score."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Review the JSON body"
+          },
+          "403": {
+            "description": "Origin or required header rejected"
+          },
+          "411": {
+            "description": "Send a non-streaming request with Content-Length"
+          },
+          "413": {
+            "description": "Payload too large"
+          },
+          "422": {
+            "description": "Check the input format"
+          },
+          "429": {
+            "description": "Request limit reached. Wait before retrying."
+          }
+        },
+        "tags": [
+          "Import"
+        ],
+        "description": "POST a single training record from a server-side client with the X-BattAPI header. The value 1 identifies an intentional test request and is public. Do not send customer records. A successful response may list input issues. The field check.kind is a preliminary route for the supplied category. Do not use it to release a product.",
+        "parameters": [
+          {
+            "name": "X-BattAPI",
+            "in": "header",
+            "required": true,
+            "description": "Use the literal 1 for a server-side sample request.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ],
+              "default": "1"
+            },
+            "example": "1"
+          }
+        ]
+      }
+    }
+  },
+  "externalDocs": {
+    "url": "https://battapi.eu/en/docs",
+    "description": "Full sandbox reference and authentication rules"
+  },
+  "tags": [
+    {
+      "name": "Import",
+      "description": "One fictional battery model per request"
+    }
+  ]
+}

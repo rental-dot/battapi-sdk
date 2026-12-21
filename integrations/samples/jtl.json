@@ -1,0 +1,21 @@
+{
+  "mode": "sample",
+  "shop": "jtl",
+  "order": "QA-EVENT-04",
+  "serial": "TRAIN-BAT-04",
+  "product": {
+    "Artikelnummer": "TRAIN-BA04",
+    "EAN": "04012345678345",
+    "EigeneFelder": {
+      "BattAPI": {
+        "model": "TRAIN-BA04",
+        "category": "LMT",
+        "nominalVoltage": 48,
+        "capacityAh": 12.5,
+        "energy": 0.6,
+        "chemistry": "lithiumIonLFP",
+        "manufacturer": "BattAPI training model"
+      }
+    }
+  }
+}

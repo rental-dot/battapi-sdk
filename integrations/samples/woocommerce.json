@@ -1,0 +1,27 @@
+{
+  "mode": "sample",
+  "shop": "woocommerce",
+  "order": "QA-EVENT-03",
+  "serial": "TRAIN-BAT-03",
+  "product": {
+    "sku": "TRAIN-BA03",
+    "meta_data": [
+      {
+        "key": "_battapi_draft",
+        "value": {
+          "model": "TRAIN-BA03",
+          "category": "IND",
+          "nominalVoltage": 12.8,
+          "capacityAh": 200,
+          "energy": 2.56,
+          "chemistry": "lithiumIonLFP",
+          "manufacturer": "BattAPI training model"
+        }
+      },
+      {
+        "key": "_battapi_gtin",
+        "value": "04012345678338"
+      }
+    ]
+  }
+}

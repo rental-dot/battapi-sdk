@@ -1,0 +1,4 @@
+gtin;serial;uid;battery_passport_url;battery_info_url;environment;eu_registration_id
+04012345678901;VL-DEMO-001;DEMO-VL-1;https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-001;;TEST;
+04012345678901;VL-DEMO-002;DEMO-VL-2;https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-002;;TEST;
+04012345678901;VL-DEMO-003;DEMO-VL-3;https://battapi.eu/demo/en/bike/01/04012345678901/21/VL-DEMO-003;;TEST;

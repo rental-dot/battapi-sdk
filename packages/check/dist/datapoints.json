@@ -1,0 +1,994 @@
+[
+  {
+    "id": 1,
+    "fields": [
+      {
+        "key": "upi",
+        "en": "Unique product identifier",
+        "de": "Eindeutige Produktkennung",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 2,
+    "fields": [
+      {
+        "key": "registrant",
+        "en": "Responsible operator",
+        "de": "Verantwortlicher Wirtschaftsakteur",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 3,
+    "fields": [
+      {
+        "key": "manufacturer",
+        "en": "Manufacturer",
+        "de": "Hersteller",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 4,
+    "fields": [
+      {
+        "key": "address",
+        "en": "Manufacturer address",
+        "de": "Postanschrift des Herstellers",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 5,
+    "fields": [
+      {
+        "key": "website",
+        "en": "Website",
+        "de": "Website",
+        "role": "public",
+        "unit": ""
+      },
+      {
+        "key": "email",
+        "en": "Email",
+        "de": "Kontaktadresse",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 6,
+    "fields": [
+      {
+        "key": "category",
+        "en": "Battery category",
+        "de": "Batteriekategorie",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 7,
+    "fields": [
+      {
+        "key": "model",
+        "en": "Model",
+        "de": "Modellbezeichnung",
+        "role": "public",
+        "unit": ""
+      },
+      {
+        "key": "batch",
+        "en": "Batch",
+        "de": "Chargennummer",
+        "role": "public",
+        "unit": ""
+      },
+      {
+        "key": "serial",
+        "en": "Serial number",
+        "de": "Seriennummer",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 8,
+    "fields": [
+      {
+        "key": "city",
+        "en": "Production city",
+        "de": "Herstellungsort",
+        "role": "public",
+        "unit": ""
+      },
+      {
+        "key": "country",
+        "en": "Production country",
+        "de": "Herstellungsland (ISO, z. B. DE)",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 9,
+    "fields": [
+      {
+        "key": "made",
+        "en": "Production month",
+        "de": "Herstellungsmonat",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 10,
+    "fields": [
+      {
+        "key": "weight",
+        "en": "Weight",
+        "de": "Gewicht",
+        "role": "public",
+        "unit": "kg"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 11,
+    "fields": [
+      {
+        "key": "capacityAh",
+        "en": "Capacity",
+        "de": "Kapazität",
+        "role": "public",
+        "unit": "Ah"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 12,
+    "fields": [
+      {
+        "key": "chemistry",
+        "en": "Chemistry",
+        "de": "Zellchemie",
+        "role": "public",
+        "unit": ""
+      },
+      {
+        "key": "otherChemistry",
+        "en": "Other chemistry",
+        "de": "Bezeichnung der anderen Chemie",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 13,
+    "fields": [
+      {
+        "key": "hazards",
+        "en": "Hazardous substances",
+        "de": "Gefahrstoffe außer Hg, Cd und Pb",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 14,
+    "fields": [
+      {
+        "key": "agent",
+        "en": "Fire extinguishing agent",
+        "de": "Geeignetes Löschmittel laut Hersteller",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 15,
+    "fields": [
+      {
+        "key": "raw",
+        "en": "Critical raw materials",
+        "de": "Kritische Rohstoffe über 0,1 Gew.-%",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 16,
+    "fields": [
+      {
+        "key": "composition",
+        "en": "Composition",
+        "de": "Zusammensetzung aus 12, 13 und 15",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 17,
+    "fields": [
+      {
+        "key": "carbonDeclaration",
+        "en": "Carbon footprint declaration",
+        "de": "CO₂-Erklärung",
+        "role": "internal",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 18,
+    "fields": [
+      {
+        "key": "carbonLabel",
+        "en": "Carbon label",
+        "de": "CO₂-Klasse",
+        "role": "internal",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 19,
+    "fields": [
+      {
+        "key": "dueDiligence",
+        "en": "Due diligence",
+        "de": "Sorgfaltsbericht",
+        "role": "internal",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 20,
+    "fields": [
+      {
+        "key": "cobalt",
+        "en": "Recycled cobalt",
+        "de": "Rezyklat Kobalt",
+        "role": "internal",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 21,
+    "fields": [
+      {
+        "key": "lithium",
+        "en": "Recycled lithium",
+        "de": "Rezyklat Lithium",
+        "role": "internal",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 22,
+    "fields": [
+      {
+        "key": "nickel",
+        "en": "Recycled nickel",
+        "de": "Rezyklat Nickel",
+        "role": "internal",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 23,
+    "fields": [
+      {
+        "key": "lead",
+        "en": "Recycled lead",
+        "de": "Rezyklat Blei",
+        "role": "internal",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 24,
+    "fields": [
+      {
+        "key": "renewableContentShare",
+        "en": "Renewable content",
+        "de": "Anteil erneuerbarer Quellen",
+        "role": "public",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 25,
+    "fields": [
+      {
+        "key": "ratedPublic",
+        "en": "Rated performance",
+        "de": "Bemessungskapazität aus 11",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 26,
+    "fields": [
+      {
+        "key": "minimalVoltage",
+        "en": "Minimum voltage",
+        "de": "Mindestspannung",
+        "role": "public",
+        "unit": "V"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 27,
+    "fields": [
+      {
+        "key": "nominalVoltage",
+        "en": "Nominal voltage",
+        "de": "Nennspannung",
+        "role": "public",
+        "unit": "V"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 28,
+    "fields": [
+      {
+        "key": "maximumVoltage",
+        "en": "Maximum voltage",
+        "de": "Höchstspannung",
+        "role": "public",
+        "unit": "V"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 29,
+    "fields": [
+      {
+        "key": "originalPowerCapability",
+        "en": "Original power",
+        "de": "Ursprüngliche Leistung",
+        "role": "public",
+        "unit": "W"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 30,
+    "fields": [
+      {
+        "key": "powerLimit",
+        "en": "Power limit",
+        "de": "Leistungsgrenze",
+        "role": "public",
+        "unit": "W"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 31,
+    "fields": [
+      {
+        "key": "expectedLifetimeCycles",
+        "en": "Expected lifetime in cycles",
+        "de": "Erwartete Lebensdauer",
+        "role": "public",
+        "unit": "Zyklen"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 32,
+    "fields": [
+      {
+        "key": "cycleLifeReferenceTest",
+        "en": "Reference cycle test",
+        "de": "Referenztest für Zyklen",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 33,
+    "fields": [
+      {
+        "key": "capacityExhaustionThreshold",
+        "en": "Capacity exhaustion threshold",
+        "de": "Erschöpfungsschwelle",
+        "role": "public",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 34,
+    "fields": [
+      {
+        "key": "tempLow",
+        "en": "Minimum storage temperature",
+        "de": "Lagertemperatur min.",
+        "role": "public",
+        "unit": "°C"
+      },
+      {
+        "key": "tempHigh",
+        "en": "Maximum storage temperature",
+        "de": "Lagertemperatur max.",
+        "role": "public",
+        "unit": "°C"
+      },
+      {
+        "key": "tempTest",
+        "en": "Storage test reference",
+        "de": "Referenztest zur Lagerung",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 35,
+    "fields": [
+      {
+        "key": "commercialWarrantyPeriod",
+        "en": "Commercial warranty",
+        "de": "Herstellergarantie",
+        "role": "public",
+        "unit": "Monate"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 36,
+    "fields": [
+      {
+        "key": "initialRoundTripEnergyEfficiency",
+        "en": "Initial efficiency",
+        "de": "Wirkungsgrad zu Beginn",
+        "role": "public",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 37,
+    "fields": [
+      {
+        "key": "roundTripEfficiencyAtHalfCycleLife",
+        "en": "Half-life efficiency",
+        "de": "Wirkungsgrad nach halber Lebensdauer",
+        "role": "public",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 38,
+    "fields": [
+      {
+        "key": "internalCellResistance",
+        "en": "Cell resistance",
+        "de": "Innenwiderstand der Zelle",
+        "role": "public",
+        "unit": "Ω"
+      },
+      {
+        "key": "internalPackResistance",
+        "en": "Pack resistance",
+        "de": "Innenwiderstand des Packs",
+        "role": "public",
+        "unit": "Ω"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 39,
+    "fields": [
+      {
+        "key": "cycleLifeChargeCRate",
+        "en": "Charge C-rate",
+        "de": "Laderate des Zyklentests",
+        "role": "public",
+        "unit": "C"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 40,
+    "fields": [
+      {
+        "key": "cycleLifeDischargeCRate",
+        "en": "Discharge C-rate",
+        "de": "Entladerate des Zyklentests",
+        "role": "public",
+        "unit": "C"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 41,
+    "fields": [
+      {
+        "key": "collection",
+        "en": "Separate collection mark",
+        "de": "Symbol für getrennte Sammlung vorhanden",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 42,
+    "fields": [
+      {
+        "key": "symbols",
+        "en": "Chemical marking",
+        "de": "Chemische Kennzeichnung",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 43,
+    "fields": [
+      {
+        "key": "declaration",
+        "en": "EU declaration of conformity",
+        "de": "EU-Konformitätserklärung",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 44,
+    "fields": [
+      {
+        "key": "disposal",
+        "en": "Prevention and return of waste",
+        "de": "Abfallvermeidung und Rückgabe",
+        "role": "public",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 45,
+    "fields": [
+      {
+        "key": "instructions",
+        "en": "Digital instructions",
+        "de": "Digitale Gebrauchsanweisung",
+        "role": "internal",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 46,
+    "fields": [
+      {
+        "key": "detailedComposition",
+        "en": "Detailed composition",
+        "de": "Detaillierte Zellzusammensetzung",
+        "role": "legitimate_interest",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 47,
+    "fields": [
+      {
+        "key": "sparePartReplacementDetails",
+        "en": "Spare parts and suppliers",
+        "de": "Ersatzteile und Bezugsquellen",
+        "role": "legitimate_interest",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 48,
+    "fields": [
+      {
+        "key": "dismantlingInformation",
+        "en": "Disassembly instructions",
+        "de": "Demontageanleitung",
+        "role": "legitimate_interest",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 49,
+    "fields": [
+      {
+        "key": "safetyMeasures",
+        "en": "Safety measures",
+        "de": "Schutzmaßnahmen",
+        "role": "legitimate_interest",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 50,
+    "fields": [
+      {
+        "key": "complianceTestReportResults",
+        "en": "Compliance test reports",
+        "de": "Prüfberichte zur Konformität",
+        "role": "authority",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 51,
+    "fields": [
+      {
+        "key": "ratedCapacity",
+        "en": "Rated capacity",
+        "de": "Bemessungskapazität",
+        "role": "legitimate_interest",
+        "unit": "Ah"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 52,
+    "fields": [
+      {
+        "key": "capacityFade",
+        "en": "Capacity fade",
+        "de": "Kapazitätsverlust",
+        "role": "legitimate_interest",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 53,
+    "fields": [
+      {
+        "key": "powerCapability",
+        "en": "Power capability",
+        "de": "Leistung",
+        "role": "legitimate_interest",
+        "unit": "W"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 54,
+    "fields": [
+      {
+        "key": "powerFade",
+        "en": "Power fade",
+        "de": "Leistungsverlust",
+        "role": "legitimate_interest",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 55,
+    "fields": [
+      {
+        "key": "internalResistance",
+        "en": "Internal resistance",
+        "de": "Innenwiderstand",
+        "role": "legitimate_interest",
+        "unit": "Ω"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 56,
+    "fields": [
+      {
+        "key": "internalResistanceIncrease",
+        "en": "Resistance increase",
+        "de": "Widerstandszunahme",
+        "role": "legitimate_interest",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 57,
+    "fields": [
+      {
+        "key": "roundTripEnergyEfficiency",
+        "en": "Current round-trip efficiency",
+        "de": "Aktueller Wirkungsgrad",
+        "role": "legitimate_interest",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 58,
+    "fields": [
+      {
+        "key": "roundTripEnergyEfficiencyFade",
+        "en": "Efficiency fade",
+        "de": "Wirkungsgradverlust",
+        "role": "legitimate_interest",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 59,
+    "fields": [
+      {
+        "key": "expectedLifetimeCyclesRest",
+        "en": "Cycles remaining",
+        "de": "Verbleibende Zyklen",
+        "role": "legitimate_interest",
+        "unit": "Zyklen"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 60,
+    "fields": [
+      {
+        "key": "expectedLifetimeYears",
+        "en": "Expected lifetime in years",
+        "de": "Erwartete Lebensdauer",
+        "role": "legitimate_interest",
+        "unit": "Jahre"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 61,
+    "fields": [
+      {
+        "key": "stateOfCertifiedEnergy",
+        "en": "State of certified energy",
+        "de": "Zertifizierter Energiezustand (SOCE)",
+        "role": "legitimate_interest",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 62,
+    "fields": [
+      {
+        "key": "remainingCapacity",
+        "en": "Remaining capacity",
+        "de": "Restkapazität",
+        "role": "legitimate_interest",
+        "unit": "Ah"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 63,
+    "fields": [
+      {
+        "key": "remainingPowerCapability",
+        "en": "Remaining power",
+        "de": "Restleistung",
+        "role": "legitimate_interest",
+        "unit": "W"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 64,
+    "fields": [
+      {
+        "key": "remainingRoundTripEfficiency",
+        "en": "Remaining efficiency",
+        "de": "Restwirkungsgrad",
+        "role": "legitimate_interest",
+        "unit": "%"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 65,
+    "fields": [
+      {
+        "key": "selfDischargingRate",
+        "en": "Self-discharge rate",
+        "de": "Selbstentladungsrate",
+        "role": "legitimate_interest",
+        "unit": "%/Jahr"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 66,
+    "fields": [
+      {
+        "key": "ohmicResistance",
+        "en": "Ohmic resistance",
+        "de": "Ohmscher Widerstand",
+        "role": "legitimate_interest",
+        "unit": "Ω"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 67,
+    "fields": [
+      {
+        "key": "batteryStatus",
+        "en": "Battery status",
+        "de": "Batteriestatus",
+        "role": "legitimate_interest",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 68,
+    "fields": [
+      {
+        "key": "cycles",
+        "en": "Charge and discharge cycles",
+        "de": "Lade- und Entladezyklen",
+        "role": "legitimate_interest",
+        "unit": "Zyklen"
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 69,
+    "fields": [
+      {
+        "key": "negativeEvents",
+        "en": "Negative events",
+        "de": "Besondere Vorkommnisse",
+        "role": "legitimate_interest",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 70,
+    "fields": [
+      {
+        "key": "environmentalConditionHistogramSet",
+        "en": "Environmental histogram",
+        "de": "Umgebungsbedingungen (JSON)",
+        "role": "legitimate_interest",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 71,
+    "fields": [
+      {
+        "key": "stateOfChargeHistogram",
+        "en": "State of charge histogram",
+        "de": "Ladezustandsverteilung (JSON)",
+        "role": "legitimate_interest",
+        "unit": ""
+      }
+    ],
+    "voluntary": false
+  },
+  {
+    "id": 72,
+    "fields": [
+      {
+        "key": "voluntaryData",
+        "en": "Voluntary information",
+        "de": "Freiwillige Zusatzangaben",
+        "role": "internal",
+        "unit": ""
+      }
+    ],
+    "voluntary": true
+  }
+]

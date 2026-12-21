@@ -1,0 +1,16 @@
+{
+  "mode": "sample",
+  "shop": "shopify",
+  "order": "QA-EVENT-01",
+  "serial": "TRAIN-BAT-01",
+  "product": {
+    "sku": "TRAIN-BA01",
+    "barcode": "04012345678314",
+    "metafield": {
+      "namespace": "battapi",
+      "key": "draft",
+      "type": "json",
+      "value": "{\"model\":\"TRAIN-BA01\",\"category\":\"LMT\",\"nominalVoltage\":36,\"capacityAh\":15,\"energy\":0.54,\"chemistry\":\"lithiumIonLFP\",\"manufacturer\":\"BattAPI training model\"}"
+    }
+  }
+}

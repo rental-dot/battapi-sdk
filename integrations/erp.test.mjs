@@ -1,0 +1,77 @@
+import { test } from 'node:test';
+import { strict as a } from 'node:assert';
+import { readFileSync as file } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { review, reviewCsv } from './erp.mjs';
+const get=k=>file(new URL('samples/'+k,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+const stock=get('stock.csv'),base=get('xentral.csv');
+const anchor=review('xentral',base,stock);
+const slug='BIKE-720';
+for(const source of ['xentral','plentyone','akeneo']){
+  test(source+' joins stock in bin order and separates annual units from model pages',()=>{
+    const sourceFile=get(source+(source==='akeneo'?'.ndjson':'.csv'));
+    const res=review(source,sourceFile,stock);
+    a.deepEqual({...res,source:'xentral'},anchor);
+    a.equal(res.models.length,3);a.equal(res.passportUnits,4);a.equal(res.lightModels,1);
+    a.deepEqual(res.models.map(m=>m.data.energy),[.72,4.8,2]);
+    a.deepEqual(res.models.map(m=>m.route),['passport','passport','light']);
+    a.equal(res.units[2].serial,'VL-DEMO-002');a.equal(res.units[2].bin,'B-08');
+    a.equal(res.units[2].gtin,'04012345678901');a.equal(res.readyForPublication,false);
+    a.ok(!res.public&&!res.register&&res.models.every(m=>m.open.length));
+    const output=reviewCsv(res);a.equal(output.trim().split('\n').length,7);
+    a.ok(output.split('\n').slice(1,-1).every(row=>row.includes('REVIEW_ONLY')));
+    a.throws(()=>review(source,sourceFile.replace('4800','2000'),stock),/energy/);
+    a.throws(()=>review(source,sourceFile.replace('04012345678345','04012345678901'),stock),/Conflicting/);
+    a.throws(()=>review(source,sourceFile.replace('04012345678345','04012345678343'),stock),/GTIN/);
+    a.throws(()=>review(source,sourceFile.replace('04012345678345','４０１２３４５６７８９０１'),stock));
+    a.throws(()=>review(source,sourceFile.replace('PV-48',slug),stock),/Conflicting/);
+    a.throws(()=>review(source,sourceFile.replace('4800','4.800'),stock),/Ambiguous/);
+    const out=spawnSync(process.execPath,[fileURLToPath(new URL('review.mjs',import.meta.url)),source,'--csv'],{encoding:'utf8'});
+    a.equal(out.status,0);a.equal(out.stdout,output);
+  });
+}
+test('Review is atomic for duplicates, absent stock, unsafe values and extra columns',()=>{
+  const read=(x=base,y=stock)=>review('xentral',x,y);
+  a.throws(()=>read(base,stock.replace('VL-DEMO-002','VL-DEMO-003')),/Duplicate/);
+  a.throws(()=>read(base,stock.replace(slug,'OTHER')),/Unknown/);
+  a.throws(()=>read(base,stock.replace('VL-DEMO-003','=1+1')));
+  a.throws(()=>read(base,stock.replace('B-08','@person')));
+  a.throws(()=>read(base,stock.replace(';sku;',';bin;')));
+  a.throws(()=>read(base.replace('EAN','Artikelnummer')));
+  a.throws(()=>read(base.replace('Velora','＝2+3')));
+  a.throws(()=>read(base.replace('4800','')));
+  a.throws(()=>read(base.replace('4800','4800 kWh')));
+  a.throws(()=>read(base.replace('4800','-1')));
+  a.throws(()=>read(base.replace('IND','DEVICE?')));
+  a.throws(()=>read(base.replace('Modell','Kontakt')));
+  a.throws(()=>review('__proto__',base,stock));
+  a.throws(()=>read(base,stock.replaceAll('\n',';email\n')));
+  a.throws(()=>read(base,stock.split('\n')[0]));
+  a.deepEqual(read(base,stock.split('\n').slice(0,4).join('\n')).withoutStock,['PV-48','PV-2K']);
+  a.deepEqual(read('\uFEFF'+base.replaceAll('\n','\r\n').replace('Velora 720','"Velora 720"')),anchor);
+  const reorder=base.trim().split('\n').map(r=>r.split(';').reverse().join(';')).join('\n');
+  a.deepEqual(read(reorder),anchor);
+  a.equal(read(base.replace('4800','4800,0')).models[1].data.energy,4.8);
+});
+test('PIM value selection requires one exact locale and channel, with no silent fallback',()=>{
+  const t=get('akeneo.ndjson').trim().split('\n'),p=JSON.parse(t[0]);
+  const run=opt=>review('akeneo',[JSON.stringify(p),...t.slice(1)].join('\n'),stock,opt);
+  const data=p.values.battery_model;
+  data[0].scope='shop';data[0].locale='de_DE';
+  data.push({...data[0],locale:'en_GB',data:'Other'});
+  a.throws(()=>run({}));a.throws(()=>run({locale:'de_DE',scope:'wrong'}));
+  const opt={scope:'shop',locale:'de_DE'};
+  a.equal(run(opt).models[0].data.model,'Velora 720');
+  data.push({...data[0]});a.throws(()=>run(opt));data.pop();
+  p.enabled=false;a.throws(()=>run(opt));p.enabled=true;
+  p.values.ean[0].data=4012345678901;a.throws(()=>run(opt));
+  p.values.ean[0].data='4012345678901';p.values.maker[0].data={unknown:'PII'};a.throws(()=>run(opt));
+});
+test('Up to 50,000 stock records match in order without losing serial zeroes',()=>{
+ const rows=Array.from({length:50000},(_,i)=>'B-17;BIKE-720;S'+String(i).padStart(6,'0')).join('\n');
+ const input='bin;sku;serial\n'+rows;
+ const r=review('xentral',base,input);
+ a.equal(r.passportUnits,50000);a.equal(r.units[0].serial,'S000000');a.equal(r.units.at(-1).serial,'S049999');
+ a.throws(()=>review('xentral',base,input+'\nB-17;BIKE-720;S050000'));
+});

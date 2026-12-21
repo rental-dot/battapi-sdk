@@ -1,0 +1,14 @@
+{
+  "name": "battapi-marketplace-csv",
+  "description": "Offline Kaufland EAN and battery passport serial reconciliation",
+  "private": true,
+  "license": "MIT",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node checks.mjs"
+  }
+}

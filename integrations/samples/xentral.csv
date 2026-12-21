@@ -1,0 +1,4 @@
+Artikelnummer;EAN;Modell;Hersteller;Batteriekategorie;Nennspannung_V;Kapazitaet_Ah;Energie_Wh;Chemie
+BIKE-720;4012345678901;Velora 720;Nordlicht Energiesysteme (Demo);LMT;36;20;720;lithiumIonLFP
+PV-48;04012345678345;Storage 48;Fictional River Storage;IND;48;100;4800;lithiumIonLFP
+PV-2K;04012345678321;Compact 2000;Fictional River Storage;IND;20;100;2000;lithiumIonLFP

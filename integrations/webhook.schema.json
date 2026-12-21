@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BattAPI fictional product selector",
+  "type": "object",
+  "properties": {
+    "sample": {
+      "type": "string",
+      "enum": [
+        "bike",
+        "storage",
+        "limit"
+      ]
+    }
+  },
+  "required": [
+    "sample"
+  ],
+  "additionalProperties": false
+}

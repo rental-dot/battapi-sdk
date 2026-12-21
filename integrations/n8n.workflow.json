@@ -1,0 +1,118 @@
+{
+  "name": "BattAPI · Authenticated sample validation",
+  "active": false,
+  "nodes": [
+    {
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "battapi-v5-sample",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "9f019298-13e1-4d61-8c37-49db065d1360",
+      "name": "Sandbox webhook",
+      "position": [
+        100,
+        180
+      ]
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const allowed={\"bike\":{\"model\":\"TRAIN-48\",\"manufacturer\":\"BattAPI training model\",\"chemistry\":\"lithiumIonLFP\",\"gtin\":\"04012345678901\",\"category\":\"LMT\",\"nominalVoltage\":36,\"capacityAh\":15,\"energy\":0.54},\"storage\":{\"model\":\"TRAIN-48\",\"manufacturer\":\"BattAPI training model\",\"chemistry\":\"lithiumIonLFP\",\"gtin\":\"04012345678901\",\"category\":\"IND\",\"nominalVoltage\":48,\"capacityAh\":100,\"energy\":4.8},\"limit\":{\"model\":\"TRAIN-48\",\"manufacturer\":\"BattAPI training model\",\"chemistry\":\"lithiumIonLFP\",\"gtin\":\"04012345678901\",\"category\":\"IND\",\"nominalVoltage\":10,\"capacityAh\":200,\"energy\":2}};\nconst data=$input.first().json.body;\nif(!data||Object.keys(data).length!==1||typeof data.sample!==\"string\"||!Object.hasOwn(allowed,data.sample))throw new Error(\"Send one sample name\");\nreturn [{json:allowed[data.sample]}];"
+      },
+      "id": "9f019298-13e1-4d61-8c37-49db065d1361",
+      "name": "Select a training product",
+      "position": [
+        385,
+        180
+      ]
+    },
+    {
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "https://app.battapi.eu/v1/validate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "9f019298-13e1-4d61-8c37-49db065d1362",
+      "name": "BattAPI validation",
+      "position": [
+        670,
+        180
+      ]
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const r=$input.first().json;\nif(r.errors.length||!['passport','light'].includes(r.check.kind))throw Error('Verify the example');\nreturn [{json:{pilot:true,registered:false,kind:r.check.kind,answered:r.check.answered,total:r.check.total,reader:'https://app.battapi.eu/dateicheck?lang=en&src=integration'}}];"
+      },
+      "id": "9f019298-13e1-4d61-8c37-49db065d1363",
+      "name": "Return gap summary",
+      "position": [
+        955,
+        180
+      ]
+    }
+  ],
+  "connections": {
+    "Sandbox webhook": {
+      "main": [
+        [
+          {
+            "node": "Select a training product",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select a training product": {
+      "main": [
+        [
+          {
+            "node": "BattAPI validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BattAPI validation": {
+      "main": [
+        [
+          {
+            "node": "Return gap summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false
+  }
+}

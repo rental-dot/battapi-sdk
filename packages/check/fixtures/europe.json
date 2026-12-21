@@ -1,0 +1,15 @@
+{
+  "Manufacturer": "Fictional River Storage",
+  "Model": "TRAIN-48",
+  "Battery category": "Industrial battery",
+  "Rated capacity (Ah)": 100,
+  "Nominal voltage": "48 V",
+  "Energy kWh": "4.8",
+  "Battery chemistry": "LiFePO4",
+  "Mass kg": "38.5",
+  "Rechargeable": "yes",
+  "Stationary storage": true,
+  "Battery management system": "yes",
+  "GTIN": "04012345678901",
+  "Serial number": "TRAIN-0001"
+}

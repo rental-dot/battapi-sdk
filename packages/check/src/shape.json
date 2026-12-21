@@ -1,0 +1,504 @@
+{
+ "upi": [
+  "text",
+  "",
+  []
+ ],
+ "model": [
+  "text",
+  "",
+  []
+ ],
+ "manufacturer": [
+  "text",
+  "",
+  []
+ ],
+ "category": [
+  "select",
+  "",
+  [
+   "LMT",
+   "EVB",
+   "IND",
+   "PORTABLE",
+   "SLI"
+  ]
+ ],
+ "gtin": [
+  "gtin",
+  "",
+  []
+ ],
+ "energy": [
+  "number",
+  "kWh",
+  []
+ ],
+ "chemistry": [
+  "select",
+  "",
+  [
+   "lithiumIonLFP",
+   "lithiumIonNMC",
+   "lithiumIonNCA",
+   "lithiumIonLMO",
+   "lithiumIonLCO",
+   "sodiumIon",
+   "lithiumMetal",
+   "nickelMetalHydride",
+   "nickelCadmium",
+   "leadAcid",
+   "otherChemistry"
+  ]
+ ],
+ "capacityAh": [
+  "number",
+  "Ah",
+  []
+ ],
+ "nominalVoltage": [
+  "number",
+  "V",
+  []
+ ],
+ "weight": [
+  "number",
+  "kg",
+  []
+ ],
+ "registrant": [
+  "text",
+  "",
+  []
+ ],
+ "address": [
+  "text",
+  "",
+  []
+ ],
+ "website": [
+  "url",
+  "",
+  []
+ ],
+ "email": [
+  "email",
+  "",
+  []
+ ],
+ "batch": [
+  "text",
+  "",
+  []
+ ],
+ "city": [
+  "text",
+  "",
+  []
+ ],
+ "country": [
+  "country",
+  "",
+  []
+ ],
+ "made": [
+  "month",
+  "",
+  []
+ ],
+ "rechargeable": [
+  "select",
+  "",
+  [
+   "yes",
+   "no"
+  ]
+ ],
+ "bms": [
+  "select",
+  "",
+  [
+   "yes",
+   "no"
+  ]
+ ],
+ "stationary": [
+  "select",
+  "",
+  [
+   "yes",
+   "no"
+  ]
+ ],
+ "otherChemistry": [
+  "text",
+  "",
+  []
+ ],
+ "hazards": [
+  "textarea",
+  "",
+  []
+ ],
+ "agent": [
+  "textarea",
+  "",
+  []
+ ],
+ "raw": [
+  "tags",
+  "",
+  [
+   "antimony",
+   "arsenic",
+   "bauxiteAluminaAluminium",
+   "baryte",
+   "beryllium",
+   "bismuth",
+   "boron",
+   "cobalt",
+   "cokingCoal",
+   "copper",
+   "feldspar",
+   "fluorspar",
+   "gallium",
+   "germanium",
+   "hafnium",
+   "helium",
+   "heavyRareEarthElements",
+   "lightRareEarthElements",
+   "lithium",
+   "magnesium",
+   "manganese",
+   "graphite",
+   "nickelBatteryGrade",
+   "niobium",
+   "phosphateRock",
+   "phosphorus",
+   "platinumGroupMetals",
+   "scandium",
+   "siliconMetal",
+   "strontium",
+   "tantalum",
+   "titaniumMetal",
+   "tungsten",
+   "vanadium",
+   "none"
+  ]
+ ],
+ "composition": [
+  "text",
+  "",
+  []
+ ],
+ "carbonDeclaration": [
+  "text",
+  "",
+  []
+ ],
+ "carbonLabel": [
+  "text",
+  "",
+  []
+ ],
+ "dueDiligence": [
+  "text",
+  "",
+  []
+ ],
+ "cobalt": [
+  "number",
+  "%",
+  []
+ ],
+ "lithium": [
+  "number",
+  "%",
+  []
+ ],
+ "nickel": [
+  "number",
+  "%",
+  []
+ ],
+ "lead": [
+  "number",
+  "%",
+  []
+ ],
+ "renewableContentShare": [
+  "number",
+  "%",
+  []
+ ],
+ "ratedPublic": [
+  "text",
+  "",
+  []
+ ],
+ "minimalVoltage": [
+  "number",
+  "V",
+  []
+ ],
+ "maximumVoltage": [
+  "number",
+  "V",
+  []
+ ],
+ "originalPowerCapability": [
+  "number",
+  "W",
+  []
+ ],
+ "powerLimit": [
+  "number",
+  "W",
+  []
+ ],
+ "expectedLifetimeCycles": [
+  "number",
+  "Zyklen",
+  []
+ ],
+ "capacityExhaustionThreshold": [
+  "number",
+  "%",
+  []
+ ],
+ "tempLow": [
+  "number",
+  "°C",
+  []
+ ],
+ "tempHigh": [
+  "number",
+  "°C",
+  []
+ ],
+ "commercialWarrantyPeriod": [
+  "number",
+  "Monate",
+  []
+ ],
+ "initialRoundTripEnergyEfficiency": [
+  "number",
+  "%",
+  []
+ ],
+ "roundTripEfficiencyAtHalfCycleLife": [
+  "number",
+  "%",
+  []
+ ],
+ "internalCellResistance": [
+  "number",
+  "Ω",
+  []
+ ],
+ "internalPackResistance": [
+  "number",
+  "Ω",
+  []
+ ],
+ "cycleLifeChargeCRate": [
+  "number",
+  "C",
+  []
+ ],
+ "cycleLifeDischargeCRate": [
+  "number",
+  "C",
+  []
+ ],
+ "cycleLifeReferenceTest": [
+  "text",
+  "",
+  []
+ ],
+ "tempTest": [
+  "text",
+  "",
+  []
+ ],
+ "collection": [
+  "select",
+  "",
+  [
+   "yes",
+   "no"
+  ]
+ ],
+ "symbols": [
+  "select",
+  "",
+  [
+   "noneSymbol",
+   "cadmiumSymbol",
+   "leadSymbol",
+   "both"
+  ]
+ ],
+ "declaration": [
+  "document",
+  "",
+  []
+ ],
+ "disposal": [
+  "textarea",
+  "",
+  []
+ ],
+ "instructions": [
+  "url",
+  "",
+  []
+ ],
+ "labelInfo": [
+  "textarea",
+  "",
+  []
+ ],
+ "detailedComposition": [
+  "textarea",
+  "",
+  []
+ ],
+ "sparePartReplacementDetails": [
+  "document",
+  "",
+  []
+ ],
+ "dismantlingInformation": [
+  "document",
+  "",
+  []
+ ],
+ "safetyMeasures": [
+  "document",
+  "",
+  []
+ ],
+ "complianceTestReportResults": [
+  "document",
+  "",
+  []
+ ],
+ "ratedCapacity": [
+  "number",
+  "Ah",
+  []
+ ],
+ "capacityFade": [
+  "number",
+  "%",
+  []
+ ],
+ "powerCapability": [
+  "number",
+  "W",
+  []
+ ],
+ "powerFade": [
+  "number",
+  "%",
+  []
+ ],
+ "internalResistance": [
+  "number",
+  "Ω",
+  []
+ ],
+ "internalResistanceIncrease": [
+  "number",
+  "%",
+  []
+ ],
+ "roundTripEnergyEfficiency": [
+  "number",
+  "%",
+  []
+ ],
+ "roundTripEnergyEfficiencyFade": [
+  "number",
+  "%",
+  []
+ ],
+ "expectedLifetimeCyclesRest": [
+  "number",
+  "Zyklen",
+  []
+ ],
+ "expectedLifetimeYears": [
+  "number",
+  "Jahre",
+  []
+ ],
+ "stateOfCertifiedEnergy": [
+  "number",
+  "%",
+  []
+ ],
+ "remainingCapacity": [
+  "number",
+  "Ah",
+  []
+ ],
+ "remainingPowerCapability": [
+  "number",
+  "W",
+  []
+ ],
+ "remainingRoundTripEfficiency": [
+  "number",
+  "%",
+  []
+ ],
+ "selfDischargingRate": [
+  "number",
+  "%/Jahr",
+  []
+ ],
+ "ohmicResistance": [
+  "number",
+  "Ω",
+  []
+ ],
+ "batteryStatus": [
+  "select",
+  "",
+  [
+   "original",
+   "reused",
+   "repurposed",
+   "remanufactured",
+   "waste"
+  ]
+ ],
+ "cycles": [
+  "number",
+  "Zyklen",
+  []
+ ],
+ "negativeEvents": [
+  "textarea",
+  "",
+  []
+ ],
+ "environmentalConditionHistogramSet": [
+  "json",
+  "",
+  []
+ ],
+ "stateOfChargeHistogram": [
+  "json",
+  "",
+  []
+ ],
+ "voluntaryData": [
+  "json",
+  "",
+  []
+ ]
+}

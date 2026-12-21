@@ -4,6 +4,28 @@ Drei E-Bike-Akkus haben dieselbe GTIN. Welche Seriennummer gehört zu Lagerplatz
 
 [Im Browser ausprobieren](https://battapi.eu/batteriepass/api) · [In Postman öffnen](https://www.postman.com/rental-c5983bbb-6718767/battapi-eu-battery-passport-api/overview) · [API-Dokumentation](https://battapi.eu/docs) · [English](README.md)
 
+## Was möchten Sie prüfen?
+
+| Ausgangspunkt | Einstieg | Ergebnis |
+| --- | --- | --- |
+| Lieferanten-PDF oder Foto | [Dateicheck im Browser](https://app.battapi.eu/dateicheck?lang=de&src=sdk) | Fundstellen und fehlende Angaben prüfen |
+| Warenwirtschaft oder PIM | [Xentral, PlentyONE und Akeneo](integrations/ERP.md) | Sechs Akkus drei Artikeln zuordnen |
+| Marktplatzangebot | [Kaufland-CSV](tools/kaufland/ANLEITUNG.md) | Serienlink und gemeinsame Modellseite auseinanderhalten |
+| Shop oder Workflow | [Shopify, Shopware, WooCommerce, JTL, n8n und Make](integrations/README.md) | Feldzuordnung mit Testdaten ausführen |
+| HTTP-Client | [OpenAPI](discovery/battery-passport.openapi.json) oder [Postman](discovery/battery-passport.postman_collection.json) | Sieben schlüssellose Testanfragen ausprobieren |
+| Eigene Anwendung | [V5-Prüfung mit TypeScript und JSON Schema](packages/check/ANLEITUNG.md) | Deutsche, englische oder chinesische Stammdaten lokal prüfen |
+
+Nach dem Entpacken im Stammordner mit Node.js ab 22.12 ausführen. Für diese beiden Beispiele genügt der Download.
+
+```sh
+node integrations/review.mjs xentral
+node packages/check/cli.mjs --cn
+```
+
+Im Lagerbeispiel führen vier Akkus zu Einzelpässen. Zwei weitere teilen sich eine Modellseite. Das Ergebnis dient der Prüfung. Die zugrunde gelegte Arbeitsfassung V5 ist auf den 23. Dezember 2026 datiert. Bitte den [Stand und die Einschränkungen](packages/check/NOTICE.md) berücksichtigen.
+
+Die [Monatsrate](https://battapi.eu/preise) richtet sich nach Modellen und Einzelpässen pro Vertragsjahr. Scans und API-Aufrufe kosten nichts extra. [Kostenloser Pilot mit Mustern](https://battapi.eu/pilot) · [Termin für eine konkrete Anbindung](https://battapi.eu/termin).
+
 ## Vom Wareneingang zum passenden QR-Code
 
 Das [Paket laden](https://github.com/rental-dot/battapi-sdk/archive/refs/heads/main.zip) und entpacken. Im entpackten Ordner **einen** der folgenden Befehle mit Python ab 3.11 oder Node.js ab 22 starten.

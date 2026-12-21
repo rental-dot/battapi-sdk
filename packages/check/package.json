@@ -1,0 +1,63 @@
+{
+  "name": "@battapi/check",
+  "version": "0.5.0-rc.1",
+  "description": "Offline EU battery passport gap check for importers. Version 5 working profile. JSON Schema, TypeScript, unit conversion and sample identifiers.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "YourFavoriteBed GmbH",
+  "homepage": "https://app.battapi.eu/dateicheck?lang=en&src=sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rental-dot/battapi-sdk.git",
+    "directory": "packages/check"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./schema": "./dist/battery-passport.schema.json",
+    "./fields": "./dist/datapoints.json",
+    "./data/*": "./fixtures/*"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "battapi-check": "./cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.json && node declarations.mjs",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run build && npm test"
+  },
+  "files": [
+    "dist",
+    "cli.mjs",
+    "fixtures",
+    "NOTICE.md",
+    "LICENSE",
+    "ANLEITUNG.md"
+  ],
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "keywords": [
+    "eu-battery-passport",
+    "battery-passport",
+    "batteriepass",
+    "dpp",
+    "eu-2023-1542",
+    "gs1",
+    "battery-passport-api",
+    "lifepo4",
+    "import",
+    "eu-data-model",
+    "compliance-tools"
+  ]
+}

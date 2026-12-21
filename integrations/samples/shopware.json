@@ -1,0 +1,21 @@
+{
+  "mode": "sample",
+  "shop": "shopware",
+  "order": "QA-EVENT-02",
+  "serial": "TRAIN-BAT-02",
+  "product": {
+    "productNumber": "TRAIN-BA02",
+    "ean": "04012345678321",
+    "customFields": {
+      "battapi_draft": {
+        "model": "TRAIN-BA02",
+        "category": "IND",
+        "nominalVoltage": 48,
+        "capacityAh": 100,
+        "energy": 4.8,
+        "chemistry": "lithiumIonLFP",
+        "manufacturer": "BattAPI training model"
+      }
+    }
+  }
+}

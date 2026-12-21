@@ -4,6 +4,28 @@ A warehouse receives three e-bike batteries. All three have GTIN `04012345678901
 
 [Try in your browser](https://battapi.eu/en/battery-passport/api) · [Open in Postman](https://www.postman.com/rental-c5983bbb-6718767/battapi-eu-battery-passport-api/overview) · [API reference](https://battapi.eu/en/docs) · [Deutsch](ANLEITUNG.md)
 
+## Pick your first test
+
+| You have | Try first | What to look for |
+| --- | --- | --- |
+| A supplier PDF or a photo | [Check a file in your browser](https://app.battapi.eu/dateicheck?lang=en&src=sdk) | Inspect source values and gaps before exporting anything. |
+| A product catalogue | [Xentral, PlentyONE or Akeneo](integrations/ERP.md) | Match six units in stock to three product records, offline. |
+| A marketplace listing | [Kaufland CSV tool](tools/kaufland/README.md) | Keep a listing from inheriting one customer's serial link. |
+| A store or a workflow | [Shopify, Shopware, WooCommerce, JTL, n8n and Make](integrations/README.md) | Inspect field mappings and run fictional examples. |
+| An HTTP client | [Import the small OpenAPI file](discovery/battery-passport.openapi.json) or [run seven Postman checks](discovery/battery-passport.postman_collection.json) | Compare a 0.54 kWh e-bike pack with two stationary industrial batteries. |
+| A Node.js service | [Local version 5 checklist, schema and types](packages/check/README.md) | Review a Chinese, German or English example with no network access. |
+
+**Try the local examples** with Node.js 22.12 or newer in a copy of this repository. No build or API key is required.
+
+```sh
+node integrations/review.mjs xentral
+node packages/check/cli.mjs --cn
+```
+
+The stock example routes four batteries to individual records and two to one shared model page. It creates a review list only. The version 5 working reference carries the date 23 December 2026. [Check its status and limitations](packages/check/NOTICE.md) before relying on any field list.
+
+**Planning a rollout?** [Estimate the monthly price](https://battapi.eu/preise?lang=en) from the number of models and individual passports per 12-month term. API calls and scans have no separate unit price. [Try a free pilot](https://battapi.eu/en/pilot) or [discuss an integration](https://battapi.eu/en/meeting) if your workflow needs another mapping. The sandbox is for fictional data only.
+
 ## Match three serial numbers without a key
 
 [Download the repository](https://github.com/rental-dot/battapi-sdk/archive/refs/heads/main.zip), extract it, then use **one** of these commands from its root. Python 3.11+ and Node.js 22+ use only their standard libraries.
@@ -103,4 +125,4 @@ The example files contain a reserved example.org URL. The script runs locally an
 
 Der eigene Code und die Beispiele dieses Repositorys stehen unter der [MIT-Lizenz](LICENSE). Die öffentliche Sandbox ist ausschließlich für erfundene Daten freigegeben. Der Quellcode des gehosteten Dienstes gehört nicht zum SDK. Produktnamen Dritter gehören den jeweiligen Rechteinhabern.
 
-The MIT license covers the code and examples in this repository. It grants no access to hosted infrastructure or third-party accounts.
+The MIT license covers original code and synthetic examples. [EU material and sources](packages/check/NOTICE.md) and [bundled fonts](tools/kaufland/README.md) retain their own licences. Hosted infrastructure, trademarks and third-party accounts are outside the licence. These adapters are independent examples. No vendor affiliation is implied.

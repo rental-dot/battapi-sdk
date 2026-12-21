@@ -1,0 +1,48 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://battapi.eu/v1/validate",
+      "service-desc": [
+        {
+          "href": "https://battapi.eu/battery-passport.openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://battapi.eu/en/integrations",
+          "type": "text/html"
+        },
+        {
+          "href": "https://battapi.eu/integrationen",
+          "type": "text/html"
+        }
+      ],
+      "service-meta": [
+        {
+          "href": "https://battapi.eu/.well-known/apis.json",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://battapi.eu/v1/",
+      "service-desc": [
+        {
+          "href": "https://battapi.eu/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://battapi.eu/en/docs",
+          "type": "text/html"
+        },
+        {
+          "href": "https://battapi.eu/docs",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

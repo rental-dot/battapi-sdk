@@ -1,0 +1,183 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "BattAPI pilot · Battery passport pre-check",
+    "description": "Review fictional product records and identify missing fields. Does not issue a passport, upload documents or make a registry filing. Use the fixed examples only.",
+    "version": "0.5.0",
+    "contact": {
+      "name": "BattAPI",
+      "url": "https://battapi.eu/en/docs",
+      "email": "info@battapi.eu"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://app.battapi.eu"
+    }
+  ],
+  "paths": {
+    "/v1/validate": {
+      "post": {
+        "operationId": "checkTrainingModel",
+        "summary": "Validate a fictional model",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "category",
+                  "model",
+                  "manufacturer",
+                  "chemistry",
+                  "gtin",
+                  "energy",
+                  "capacityAh",
+                  "nominalVoltage"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "maxLength": 90
+                  },
+                  "manufacturer": {
+                    "type": "string",
+                    "maxLength": 90
+                  },
+                  "chemistry": {
+                    "type": "string",
+                    "maxLength": 90
+                  },
+                  "gtin": {
+                    "type": "string",
+                    "maxLength": 90
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "IND",
+                      "LMT"
+                    ]
+                  },
+                  "nominalVoltage": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true
+                  },
+                  "capacityAh": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true
+                  },
+                  "energy": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true
+                  }
+                }
+              },
+              "examples": {
+                "bike": {
+                  "value": {
+                    "model": "TRAIN-48",
+                    "manufacturer": "BattAPI training model",
+                    "chemistry": "lithiumIonLFP",
+                    "gtin": "04012345678901",
+                    "category": "LMT",
+                    "nominalVoltage": 36,
+                    "capacityAh": 15,
+                    "energy": 0.54
+                  }
+                },
+                "storage": {
+                  "value": {
+                    "model": "TRAIN-48",
+                    "manufacturer": "BattAPI training model",
+                    "chemistry": "lithiumIonLFP",
+                    "gtin": "04012345678901",
+                    "category": "IND",
+                    "nominalVoltage": 48,
+                    "capacityAh": 100,
+                    "energy": 4.8
+                  }
+                },
+                "limit": {
+                  "value": {
+                    "model": "TRAIN-48",
+                    "manufacturer": "BattAPI training model",
+                    "chemistry": "lithiumIonLFP",
+                    "gtin": "04012345678901",
+                    "category": "IND",
+                    "nominalVoltage": 10,
+                    "capacityAh": 200,
+                    "energy": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Preview. Source model, field errors and a list of gaps.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "errors",
+                    "check"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "check": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "passport",
+                            "light",
+                            "unknown"
+                          ]
+                        },
+                        "answered": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "missing": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Malformed request"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    }
+  }
+}

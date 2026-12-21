@@ -1,0 +1,38 @@
+[
+  {
+    "model": "EDGE-EQUAL",
+    "category": "IND",
+    "energy": "2000 Wh"
+  },
+  {
+    "model": "EDGE-PASS",
+    "category": "IND",
+    "energy": "2000.01 Wh"
+  },
+  {
+    "model": "SMALL-BIKE",
+    "category": "LMT",
+    "energy": "375 Wh"
+  },
+  {
+    "model": "MODULE",
+    "category": "CELL",
+    "nominalVoltage": "3.2 V",
+    "capacityAh": "100 Ah"
+  },
+  {
+    "model": "VEHICLE",
+    "category": "EVB",
+    "energy": "60 kWh"
+  },
+  {
+    "model": "START",
+    "category": "SLI",
+    "energy": "750 Wh"
+  },
+  {
+    "model": "TOOL",
+    "category": "PORTABLE",
+    "energy": "80 Wh"
+  }
+]

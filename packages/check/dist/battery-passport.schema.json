@@ -1,0 +1,1017 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:battapi:eu:working-profile:5:draft",
+  "title": "BattAPI battery evidence draft · working profile 5",
+  "description": "Partial screening inputs. Joining this schema does not establish a legal passport. Normalise units first and check applicability separately.",
+  "type": "object",
+  "properties": {
+    "upi": {
+      "title": "Unique product identifier",
+      "description": "Eindeutige Produktkennung",
+      "x-battapi-position": 1,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "model": {
+      "title": "Model",
+      "description": "Modellbezeichnung",
+      "x-battapi-position": 7,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "manufacturer": {
+      "title": "Manufacturer",
+      "description": "Hersteller",
+      "x-battapi-position": 3,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "category": {
+      "title": "Battery category",
+      "description": "Batteriekategorie",
+      "x-battapi-position": 6,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "LMT",
+        "EVB",
+        "IND",
+        "PORTABLE",
+        "SLI",
+        "CELL"
+      ]
+    },
+    "gtin": {
+      "title": "gtin",
+      "description": "gtin",
+      "x-battapi-position": null,
+      "x-battapi-access": "scope",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^[0-9]{14}$"
+    },
+    "energy": {
+      "title": "energy",
+      "description": "energy",
+      "x-battapi-position": null,
+      "x-battapi-access": "scope",
+      "x-unit": "kWh",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "chemistry": {
+      "title": "Chemistry",
+      "description": "Zellchemie",
+      "x-battapi-position": 12,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "lithiumIonLFP",
+        "lithiumIonNMC",
+        "lithiumIonNCA",
+        "lithiumIonLMO",
+        "lithiumIonLCO",
+        "sodiumIon",
+        "lithiumMetal",
+        "nickelMetalHydride",
+        "nickelCadmium",
+        "leadAcid",
+        "otherChemistry"
+      ]
+    },
+    "capacityAh": {
+      "title": "Capacity",
+      "description": "Kapazität",
+      "x-battapi-position": 11,
+      "x-battapi-access": "public",
+      "x-unit": "Ah",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "nominalVoltage": {
+      "title": "Nominal voltage",
+      "description": "Nennspannung",
+      "x-battapi-position": 27,
+      "x-battapi-access": "public",
+      "x-unit": "V",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "weight": {
+      "title": "Weight",
+      "description": "Gewicht",
+      "x-battapi-position": 10,
+      "x-battapi-access": "public",
+      "x-unit": "kg",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "registrant": {
+      "title": "Responsible operator",
+      "description": "Verantwortlicher Wirtschaftsakteur",
+      "x-battapi-position": 2,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "address": {
+      "title": "Manufacturer address",
+      "description": "Postanschrift des Herstellers",
+      "x-battapi-position": 4,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "website": {
+      "title": "Website",
+      "description": "Website",
+      "x-battapi-position": 5,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350,
+      "pattern": "^https://[^/@\\s]+\\.[^/@\\s]+(?:/[^\\s]*)?$"
+    },
+    "email": {
+      "title": "Email",
+      "description": "Kontaktadresse",
+      "x-battapi-position": 5,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 254,
+      "pattern": "^[^\\s<>@]+@[^\\s<>@]+\\.[^\\s<>@]+$"
+    },
+    "batch": {
+      "title": "Batch",
+      "description": "Chargennummer",
+      "x-battapi-position": 7,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "city": {
+      "title": "Production city",
+      "description": "Herstellungsort",
+      "x-battapi-position": 8,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "country": {
+      "title": "Production country",
+      "description": "Herstellungsland (ISO, z. B. DE)",
+      "x-battapi-position": 8,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^[A-Z]{2}$"
+    },
+    "made": {
+      "title": "Production month",
+      "description": "Herstellungsmonat",
+      "x-battapi-position": 9,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(19|20)[0-9]{2}-(0[1-9]|1[0-2])$"
+    },
+    "rechargeable": {
+      "title": "rechargeable",
+      "description": "rechargeable",
+      "x-battapi-position": null,
+      "x-battapi-access": "scope",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "bms": {
+      "title": "bms",
+      "description": "bms",
+      "x-battapi-position": null,
+      "x-battapi-access": "scope",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "stationary": {
+      "title": "stationary",
+      "description": "stationary",
+      "x-battapi-position": null,
+      "x-battapi-access": "scope",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "otherChemistry": {
+      "title": "Other chemistry",
+      "description": "Bezeichnung der anderen Chemie",
+      "x-battapi-position": 12,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "hazards": {
+      "title": "Hazardous substances",
+      "description": "Gefahrstoffe außer Hg, Cd und Pb",
+      "x-battapi-position": 13,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "agent": {
+      "title": "Fire extinguishing agent",
+      "description": "Geeignetes Löschmittel laut Hersteller",
+      "x-battapi-position": 14,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "raw": {
+      "title": "Critical raw materials",
+      "description": "Kritische Rohstoffe über 0,1 Gew.-%",
+      "x-battapi-position": 15,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 35,
+      "items": {
+        "type": "string",
+        "enum": [
+          "antimony",
+          "arsenic",
+          "bauxiteAluminaAluminium",
+          "baryte",
+          "beryllium",
+          "bismuth",
+          "boron",
+          "cobalt",
+          "cokingCoal",
+          "copper",
+          "feldspar",
+          "fluorspar",
+          "gallium",
+          "germanium",
+          "hafnium",
+          "helium",
+          "heavyRareEarthElements",
+          "lightRareEarthElements",
+          "lithium",
+          "magnesium",
+          "manganese",
+          "graphite",
+          "nickelBatteryGrade",
+          "niobium",
+          "phosphateRock",
+          "phosphorus",
+          "platinumGroupMetals",
+          "scandium",
+          "siliconMetal",
+          "strontium",
+          "tantalum",
+          "titaniumMetal",
+          "tungsten",
+          "vanadium",
+          "none"
+        ]
+      }
+    },
+    "composition": {
+      "title": "Composition",
+      "description": "Zusammensetzung aus 12, 13 und 15",
+      "x-battapi-position": 16,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "carbonDeclaration": {
+      "title": "Carbon footprint declaration",
+      "description": "CO₂-Erklärung",
+      "x-battapi-position": 17,
+      "x-battapi-access": "internal",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "carbonLabel": {
+      "title": "Carbon label",
+      "description": "CO₂-Klasse",
+      "x-battapi-position": 18,
+      "x-battapi-access": "internal",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "dueDiligence": {
+      "title": "Due diligence",
+      "description": "Sorgfaltsbericht",
+      "x-battapi-position": 19,
+      "x-battapi-access": "internal",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "cobalt": {
+      "title": "Recycled cobalt",
+      "description": "Rezyklat Kobalt",
+      "x-battapi-position": 20,
+      "x-battapi-access": "internal",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "lithium": {
+      "title": "Recycled lithium",
+      "description": "Rezyklat Lithium",
+      "x-battapi-position": 21,
+      "x-battapi-access": "internal",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "nickel": {
+      "title": "Recycled nickel",
+      "description": "Rezyklat Nickel",
+      "x-battapi-position": 22,
+      "x-battapi-access": "internal",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "lead": {
+      "title": "Recycled lead",
+      "description": "Rezyklat Blei",
+      "x-battapi-position": 23,
+      "x-battapi-access": "internal",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "renewableContentShare": {
+      "title": "Renewable content",
+      "description": "Anteil erneuerbarer Quellen",
+      "x-battapi-position": 24,
+      "x-battapi-access": "public",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "ratedPublic": {
+      "title": "Rated performance",
+      "description": "Bemessungskapazität aus 11",
+      "x-battapi-position": 25,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "minimalVoltage": {
+      "title": "Minimum voltage",
+      "description": "Mindestspannung",
+      "x-battapi-position": 26,
+      "x-battapi-access": "public",
+      "x-unit": "V",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "maximumVoltage": {
+      "title": "Maximum voltage",
+      "description": "Höchstspannung",
+      "x-battapi-position": 28,
+      "x-battapi-access": "public",
+      "x-unit": "V",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "originalPowerCapability": {
+      "title": "Original power",
+      "description": "Ursprüngliche Leistung",
+      "x-battapi-position": 29,
+      "x-battapi-access": "public",
+      "x-unit": "W",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "powerLimit": {
+      "title": "Power limit",
+      "description": "Leistungsgrenze",
+      "x-battapi-position": 30,
+      "x-battapi-access": "public",
+      "x-unit": "W",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "expectedLifetimeCycles": {
+      "title": "Expected lifetime in cycles",
+      "description": "Erwartete Lebensdauer",
+      "x-battapi-position": 31,
+      "x-battapi-access": "public",
+      "x-unit": "Zyklen",
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "capacityExhaustionThreshold": {
+      "title": "Capacity exhaustion threshold",
+      "description": "Erschöpfungsschwelle",
+      "x-battapi-position": 33,
+      "x-battapi-access": "public",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "tempLow": {
+      "title": "Minimum storage temperature",
+      "description": "Lagertemperatur min.",
+      "x-battapi-position": 34,
+      "x-battapi-access": "public",
+      "x-unit": "°C",
+      "type": "number",
+      "minimum": -90,
+      "maximum": 500
+    },
+    "tempHigh": {
+      "title": "Maximum storage temperature",
+      "description": "Lagertemperatur max.",
+      "x-battapi-position": 34,
+      "x-battapi-access": "public",
+      "x-unit": "°C",
+      "type": "number",
+      "minimum": -90,
+      "maximum": 500
+    },
+    "commercialWarrantyPeriod": {
+      "title": "Commercial warranty",
+      "description": "Herstellergarantie",
+      "x-battapi-position": 35,
+      "x-battapi-access": "public",
+      "x-unit": "Monate",
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "initialRoundTripEnergyEfficiency": {
+      "title": "Initial efficiency",
+      "description": "Wirkungsgrad zu Beginn",
+      "x-battapi-position": 36,
+      "x-battapi-access": "public",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "roundTripEfficiencyAtHalfCycleLife": {
+      "title": "Half-life efficiency",
+      "description": "Wirkungsgrad nach halber Lebensdauer",
+      "x-battapi-position": 37,
+      "x-battapi-access": "public",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "internalCellResistance": {
+      "title": "Cell resistance",
+      "description": "Innenwiderstand der Zelle",
+      "x-battapi-position": 38,
+      "x-battapi-access": "public",
+      "x-unit": "Ω",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "internalPackResistance": {
+      "title": "Pack resistance",
+      "description": "Innenwiderstand des Packs",
+      "x-battapi-position": 38,
+      "x-battapi-access": "public",
+      "x-unit": "Ω",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "cycleLifeChargeCRate": {
+      "title": "Charge C-rate",
+      "description": "Laderate des Zyklentests",
+      "x-battapi-position": 39,
+      "x-battapi-access": "public",
+      "x-unit": "C",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "cycleLifeDischargeCRate": {
+      "title": "Discharge C-rate",
+      "description": "Entladerate des Zyklentests",
+      "x-battapi-position": 40,
+      "x-battapi-access": "public",
+      "x-unit": "C",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "cycleLifeReferenceTest": {
+      "title": "Reference cycle test",
+      "description": "Referenztest für Zyklen",
+      "x-battapi-position": 32,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "tempTest": {
+      "title": "Storage test reference",
+      "description": "Referenztest zur Lagerung",
+      "x-battapi-position": 34,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "collection": {
+      "title": "Separate collection mark",
+      "description": "Symbol für getrennte Sammlung vorhanden",
+      "x-battapi-position": 41,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "symbols": {
+      "title": "Chemical marking",
+      "description": "Chemische Kennzeichnung",
+      "x-battapi-position": 42,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "noneSymbol",
+        "cadmiumSymbol",
+        "leadSymbol",
+        "both"
+      ]
+    },
+    "declaration": {
+      "title": "EU declaration of conformity",
+      "description": "EU-Konformitätserklärung",
+      "x-battapi-position": 43,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350,
+      "pattern": "^https://[^/@\\s]+\\.[^/@\\s]+(?:/[^\\s]*)?$"
+    },
+    "disposal": {
+      "title": "Prevention and return of waste",
+      "description": "Abfallvermeidung und Rückgabe",
+      "x-battapi-position": 44,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "instructions": {
+      "title": "Digital instructions",
+      "description": "Digitale Gebrauchsanweisung",
+      "x-battapi-position": 45,
+      "x-battapi-access": "internal",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350,
+      "pattern": "^https://[^/@\\s]+\\.[^/@\\s]+(?:/[^\\s]*)?$"
+    },
+    "labelInfo": {
+      "title": "labelInfo",
+      "description": "labelInfo",
+      "x-battapi-position": null,
+      "x-battapi-access": "scope",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "detailedComposition": {
+      "title": "Detailed composition",
+      "description": "Detaillierte Zellzusammensetzung",
+      "x-battapi-position": 46,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "sparePartReplacementDetails": {
+      "title": "Spare parts and suppliers",
+      "description": "Ersatzteile und Bezugsquellen",
+      "x-battapi-position": 47,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350,
+      "pattern": "^https://[^/@\\s]+\\.[^/@\\s]+(?:/[^\\s]*)?$"
+    },
+    "dismantlingInformation": {
+      "title": "Disassembly instructions",
+      "description": "Demontageanleitung",
+      "x-battapi-position": 48,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350,
+      "pattern": "^https://[^/@\\s]+\\.[^/@\\s]+(?:/[^\\s]*)?$"
+    },
+    "safetyMeasures": {
+      "title": "Safety measures",
+      "description": "Schutzmaßnahmen",
+      "x-battapi-position": 49,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350,
+      "pattern": "^https://[^/@\\s]+\\.[^/@\\s]+(?:/[^\\s]*)?$"
+    },
+    "complianceTestReportResults": {
+      "title": "Compliance test reports",
+      "description": "Prüfberichte zur Konformität",
+      "x-battapi-position": 50,
+      "x-battapi-access": "authority",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350,
+      "pattern": "^https://[^/@\\s]+\\.[^/@\\s]+(?:/[^\\s]*)?$"
+    },
+    "ratedCapacity": {
+      "title": "Rated capacity",
+      "description": "Bemessungskapazität",
+      "x-battapi-position": 51,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "Ah",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "capacityFade": {
+      "title": "Capacity fade",
+      "description": "Kapazitätsverlust",
+      "x-battapi-position": 52,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "powerCapability": {
+      "title": "Power capability",
+      "description": "Leistung",
+      "x-battapi-position": 53,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "W",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "powerFade": {
+      "title": "Power fade",
+      "description": "Leistungsverlust",
+      "x-battapi-position": 54,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "internalResistance": {
+      "title": "Internal resistance",
+      "description": "Innenwiderstand",
+      "x-battapi-position": 55,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "Ω",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "internalResistanceIncrease": {
+      "title": "Resistance increase",
+      "description": "Widerstandszunahme",
+      "x-battapi-position": 56,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0
+    },
+    "roundTripEnergyEfficiency": {
+      "title": "Current round-trip efficiency",
+      "description": "Aktueller Wirkungsgrad",
+      "x-battapi-position": 57,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "roundTripEnergyEfficiencyFade": {
+      "title": "Efficiency fade",
+      "description": "Wirkungsgradverlust",
+      "x-battapi-position": 58,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "expectedLifetimeCyclesRest": {
+      "title": "Cycles remaining",
+      "description": "Verbleibende Zyklen",
+      "x-battapi-position": 59,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "Zyklen",
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "expectedLifetimeYears": {
+      "title": "Expected lifetime in years",
+      "description": "Erwartete Lebensdauer",
+      "x-battapi-position": 60,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "Jahre",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "stateOfCertifiedEnergy": {
+      "title": "State of certified energy",
+      "description": "Zertifizierter Energiezustand (SOCE)",
+      "x-battapi-position": 61,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "remainingCapacity": {
+      "title": "Remaining capacity",
+      "description": "Restkapazität",
+      "x-battapi-position": 62,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "Ah",
+      "type": "number",
+      "minimum": 0
+    },
+    "remainingPowerCapability": {
+      "title": "Remaining power",
+      "description": "Restleistung",
+      "x-battapi-position": 63,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "W",
+      "type": "number",
+      "minimum": 0
+    },
+    "remainingRoundTripEfficiency": {
+      "title": "Remaining efficiency",
+      "description": "Restwirkungsgrad",
+      "x-battapi-position": 64,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "%",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "selfDischargingRate": {
+      "title": "Self-discharge rate",
+      "description": "Selbstentladungsrate",
+      "x-battapi-position": 65,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "%/Jahr",
+      "type": "number",
+      "minimum": 0
+    },
+    "ohmicResistance": {
+      "title": "Ohmic resistance",
+      "description": "Ohmscher Widerstand",
+      "x-battapi-position": 66,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "Ω",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "batteryStatus": {
+      "title": "Battery status",
+      "description": "Batteriestatus",
+      "x-battapi-position": 67,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "original",
+        "reused",
+        "repurposed",
+        "remanufactured",
+        "waste"
+      ]
+    },
+    "cycles": {
+      "title": "Charge and discharge cycles",
+      "description": "Lade- und Entladezyklen",
+      "x-battapi-position": 68,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "Zyklen",
+      "type": "integer",
+      "minimum": 0
+    },
+    "negativeEvents": {
+      "title": "Negative events",
+      "description": "Besondere Vorkommnisse",
+      "x-battapi-position": 69,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 145,
+      "pattern": "^(?!\\s*$)[^=+@<>\\u0000-\\u001f\\u007f][^<>\\u0000-\\u001f\\u007f]*$"
+    },
+    "environmentalConditionHistogramSet": {
+      "title": "Environmental histogram",
+      "description": "Umgebungsbedingungen (JSON)",
+      "x-battapi-position": 70,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "",
+      "anyOf": [
+        {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 100
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 512
+        }
+      ]
+    },
+    "stateOfChargeHistogram": {
+      "title": "State of charge histogram",
+      "description": "Ladezustandsverteilung (JSON)",
+      "x-battapi-position": 71,
+      "x-battapi-access": "legitimate_interest",
+      "x-unit": "",
+      "anyOf": [
+        {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 100
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 512
+        }
+      ]
+    },
+    "voluntaryData": {
+      "title": "Voluntary information",
+      "description": "Freiwillige Zusatzangaben",
+      "x-battapi-position": 72,
+      "x-battapi-access": "internal",
+      "x-unit": "",
+      "anyOf": [
+        {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 100
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 512
+        }
+      ]
+    },
+    "serial": {
+      "title": "Serial number",
+      "description": "Seriennummer",
+      "x-battapi-position": 7,
+      "x-battapi-access": "public",
+      "x-unit": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,19}$"
+    },
+    "cyclic": {
+      "title": "cyclic",
+      "description": "cyclic",
+      "x-battapi-position": null,
+      "x-battapi-access": "scope",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "used": {
+      "title": "used",
+      "description": "used",
+      "x-battapi-position": null,
+      "x-battapi-access": "scope",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "endProduct": {
+      "title": "endProduct",
+      "description": "endProduct",
+      "x-battapi-position": null,
+      "x-battapi-access": "scope",
+      "x-unit": "",
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "minProperties": 1
+}
