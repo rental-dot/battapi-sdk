@@ -10,7 +10,8 @@ A warehouse receives three e-bike batteries. All three have GTIN `04012345678901
 | --- | --- | --- |
 | A supplier PDF or a photo | [Check a file in your browser](https://app.battapi.eu/dateicheck?lang=en&src=sdk) | Inspect source values and gaps before exporting anything. |
 | A product catalogue | [Xentral, PlentyONE or Akeneo](integrations/ERP.md) | Match six units in stock to three product records, offline. |
-| A marketplace listing | [Kaufland CSV tool](tools/kaufland/README.md) | Keep a listing from inheriting one customer's serial link. |
+| Kaufland offers and a BattAPI plan | [Write `dpp_link` to your own offers](kaufland_dpp.py) | See every change first, then add `--write`. Prices and stock are never sent. |
+| A marketplace export | [Kaufland CSV tool](tools/kaufland/README.md) | Keep a listing from inheriting one customer's serial link. |
 | A store or a workflow | [Shopify, Shopware, WooCommerce, JTL, n8n and Make](integrations/README.md) | Inspect field mappings and run fictional examples. |
 | An HTTP client | [Import the small OpenAPI file](discovery/battery-passport.openapi.json) or [run seven Postman checks](discovery/battery-passport.postman_collection.json) | Compare a 0.54 kWh e-bike pack with two stationary industrial batteries. |
 | A Node.js service | [Local version 5 checklist, schema and types](packages/check/README.md) | Review a Chinese, German or English example with no network access. |
